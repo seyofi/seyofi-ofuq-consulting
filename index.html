@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أُفُق للاستشارات والتدريب | Ofuq Advisory & Training</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A bilingual Arabic and English corporate website demo for a fictional consulting and training company called Ofuq. Visitors browse consulting services, training programs, projects, clients, news and send a quote request with a file attachment. Navy and sandy gold design with a sunrise horizon illustration, right-to-left and left-to-right layouts, WhatsApp button and company profile. A portfolio concept for a WordPress corporate theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f0,#0b1526);--paper:light-dark(#ffffff,#112038);--ink:light-dark(#13203a,#eef0f4);--mut:light-dark(#5b6576,#a7b0c0);
+--line:light-dark(#e3ddd0,#22355a);--navy:#0f2340;--navy2:#0a1830;--navy3:#1d3a64;--gold:#c9a35c;--gold2:light-dark(#a9823c,#d9b678);--sand:light-dark(#efe6d4,#1a2b48);
+--r:14px;--w:1240px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16px}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.3}
+p{margin:0 0 1em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--navy2) 94%,transparent);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
+.bar{display:flex;align-items:center;gap:18px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo b{font-size:22px;display:block;line-height:1}.logo small{font-size:12px;opacity:.75;display:block;margin-top:4px}
+nav.main{display:flex;gap:2px;margin-inline-start:auto}
+nav.main a{text-decoration:none;padding:8px 11px;border-radius:8px;font-size:15px;opacity:.86;white-space:nowrap}
+nav.main a:hover{opacity:1;background:#ffffff12}nav.main a.on{opacity:1;color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--gold);color:#13203a;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.lang{background:#ffffff14;color:#fff;border:1px solid #ffffff2e;border-radius:9px;min-height:40px;min-width:44px;padding:0 12px;cursor:pointer;font-weight:600}
+.menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+@media(max-width:1080px){nav.main{display:none;position:absolute;inset-inline:0;top:72px;flex-direction:column;background:var(--navy2);padding:10px 16px 18px;border-bottom:1px solid #ffffff1a}
+nav.main.open{display:flex}nav.main a{padding:13px 10px;font-size:17px}.menu{display:block}.tools{margin-inline-start:auto}.tools .quote-btn{display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;padding-block:56px 0}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#d7deea;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 40px}
+.kicker{color:var(--gold);font-weight:600;font-size:15px;margin-bottom:14px;display:block}
+.art{align-self:end}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero .acts{margin-bottom:8px}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;background:var(--navy2);color:#fff}
+.split>div{padding:clamp(28px,4vw,52px) clamp(18px,4vw,48px);position:relative}
+.split>div+div{border-inline-start:1px solid #ffffff1a}
+.split h2{font-size:clamp(24px,2.6vw,32px)}
+.split p{color:#c8d1e0}
+.split ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.split li{display:flex;gap:10px;align-items:baseline}
+.split li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;transform:translateY(-2px)}
+.split .tag{display:inline-block;font-size:13px;color:var(--gold);border:1px solid #c9a35c66;border-radius:30px;padding:2px 12px;margin-bottom:12px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split>div+div{border-inline-start:0;border-top:1px solid #ffffff1a}}
+
+/* sections */
+section.band{padding:clamp(56px,8vw,96px) 0}
+.alt{background:var(--sand)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head p{color:var(--mut);max-width:40em;margin:0}
+.more{font-weight:600;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline}
+
+.stats{background:var(--paper);border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:38px 28px}
+.stat{padding:6px 18px;border-inline-start:1px solid var(--line)}.stat:first-child{border:0}
+.stat b{display:block;font-size:clamp(34px,4.4vw,52px);line-height:1;color:var(--gold2);font-family:Inter,sans-serif;font-weight:700}
+.stat span{color:var(--mut);font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr;row-gap:22px}.stat:nth-child(3){border:0}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px #0f234066}
+.card p{color:var(--mut);font-size:15.5px}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.chip{font-size:13px;background:var(--sand);border-radius:30px;padding:3px 12px;color:var(--ink)}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--navy);display:grid;place-items:center;margin-bottom:18px;flex:none}
+.ico svg{width:26px;height:26px}
+
+.proj{padding:0;overflow:hidden}
+.proj .cover{height:170px;background:var(--navy);position:relative}
+.proj .cover svg{width:100%;height:100%}
+.proj .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.proj .sector{font-size:13px;color:var(--gold2);font-weight:600;margin-bottom:6px}
+
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.wm{background:var(--paper);border:1px solid var(--line);border-radius:12px;height:92px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;font-weight:600;color:var(--ink);text-align:center;font-size:15px;line-height:1.3}
+.wm i{width:26px;height:26px;flex:none;border-radius:6px;background:var(--navy3)}
+.wm.c1 i{border-radius:50%;background:var(--gold)}.wm.c2 i{transform:rotate(45deg);border-radius:4px;width:20px;height:20px}.wm.c3 i{border-radius:50% 50% 0 0;height:14px;background:var(--gold)}
+
+.news .date{font-size:13px;color:var(--mut);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.news .date em{font-style:normal;color:var(--gold2);font-weight:600}
+
+.cta{background:var(--navy);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:56px}
+.cta p{color:#c8d1e0;margin:0}
+
+/* inner pages */
+.ph{background:var(--navy);color:#fff;padding:52px 0 46px;position:relative;overflow:hidden}
+.ph p{color:#c8d1e0;max-width:44em;font-size:18px;margin:0}
+.ph .crumb{font-size:14px;color:var(--gold);margin-bottom:10px;display:block;text-decoration:none}
+.ph svg.deco{position:absolute;inset-inline-end:-40px;bottom:-60px;width:360px;opacity:.5;pointer-events:none}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-top:10px}
+.steps div{padding:20px 18px 6px;border-top:3px solid var(--line);position:relative}
+.steps div.lit{border-color:var(--gold)}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr;row-gap:16px}}
+.vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.vals div{border-inline-start:3px solid var(--gold);padding:4px 16px}
+.vals b{display:block;font-size:18px}.vals span{color:var(--mut);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+.person{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 16px}
+.av{width:76px;height:76px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:24px;margin:0 auto 12px}
+.person b{display:block}.person span{color:var(--mut);font-size:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.panel h3{margin-bottom:12px}
+.kv{display:grid;gap:12px;margin:0}
+.kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600;text-align:end}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{border:1px solid var(--line);background:var(--paper);border-radius:30px;min-height:42px;padding:0 16px;cursor:pointer}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{text-align:start;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+th{background:var(--navy);color:#fff;font-weight:600}
+tr:last-child td{border-bottom:0}
+.article{max-width:760px}
+.article p{font-size:17.5px}
+.back{display:inline-block;margin-top:24px;font-weight:600;color:var(--gold2);text-decoration:none}
+ul.ticks{padding:0;list-style:none;display:grid;gap:10px}
+ul.ticks li{display:flex;gap:10px}ul.ticks li::before{content:"✓";color:var(--gold2);font-weight:700}
+
+/* form */
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.f{display:grid;gap:6px}.f.full{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+label i{color:var(--gold2);font-style:normal}
+input,select,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:var(--paper);position:relative}
+.drop.over{border-color:var(--gold);background:var(--sand)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.drop small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.drop .fname{margin-top:8px;font-weight:600;color:var(--gold2)}
+.err{color:#c2412f;font-size:14px;min-height:0}
+.ok{grid-column:1/-1;background:var(--sand);border-radius:12px;padding:22px;border-inline-start:4px solid var(--gold)}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+
+footer{background:var(--navy2);color:#c8d1e0;padding:56px 0 26px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 12px;font-size:16px}
+footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--gold)}
+footer .demo{border-top:1px solid #ffffff1a;margin-top:36px;padding-top:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.8}
+@media(max-width:800px){footer .cols{grid-template-columns:1fr 1fr}}
+
+.wa{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px -8px #0008}
+.wa svg{width:32px;height:32px}
+.pop{position:fixed;inset-inline-end:20px;bottom:92px;z-index:50;width:min(330px,calc(100vw - 40px));background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -20px #0009;overflow:hidden}
+.pop .top{background:#075e54;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.pop .top button{background:none;border:0;color:#fff;font-size:22px;width:40px;height:40px;cursor:pointer}
+.pop .msg{margin:16px;background:var(--sand);padding:12px 14px;border-radius:12px;font-size:15px}
+.pop .in{padding:0 16px 16px}
+.pop .in small{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+
+dialog{border:0;border-radius:18px;padding:0;max-width:min(640px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0a1830b3}
+.dh{background:var(--navy);color:#fff;padding:26px 28px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer;flex:none}
+.db{padding:24px 28px 28px}
+.db .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.db .stats3 div{background:var(--sand);border-radius:10px;padding:12px}.db .stats3 b{display:block;font-size:24px;color:var(--gold2);font-family:Inter,sans-serif}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}a.card{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#home" aria-label="Ofuq">
+   <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#c9a35c"/><path d="M8 28a13 13 0 0 1 26 0" fill="none" stroke="#0f2340" stroke-width="3.2"/><path d="M14 28a7 7 0 0 1 14 0" fill="#0f2340"/><path d="M6 31.5h30" stroke="#0f2340" stroke-width="2.6"/></svg>
+   <span><b id="brandName">أُفُق</b><small id="brandSub">للاستشارات والتدريب</small></span>
+  </a>
+  <nav class="main" id="nav" aria-label="Main"></nav>
+  <div class="tools">
+   <button class="lang" id="langBtn" type="button">EN</button>
+   <a class="btn sm quote-btn" href="#quote" id="hdrQuote">اطلب عرض سعر</a>
+   <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main id="app"></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<button class="wa" id="waBtn" type="button" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.1-.3-.2-.6-.3z"/></svg></button>
+<div class="pop" id="waPop" hidden></div>
+
+<dialog id="profile"></dialog>
+
+<script>
+{
+const ICONS={
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+scale:'<path d="M12 3v18M5 21h14M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5.5"/>',
+flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/>',
+data:'<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
+gavel:'<path d="m14 4 6 6M11 7l6 6M12.5 5.5l-6 6 3 3 6-6M4 20l6-6"/>'};
+const ic=n=>`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a35c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg></span>`;
+
+const UI={
+ar:{brand:'أُفُق',sub:'للاستشارات والتدريب',nav:['الرئيسية','من نحن','الاستشارات','التدريب','المشاريع','العملاء والشركاء','الأخبار','اطلب عرض سعر'],
+quote:'اطلب عرض سعر',profile:'ملف الشركة',more:'عرض الكل',read:'اقرأ المزيد',details:'التفاصيل',back:'رجوع',home:'الرئيسية',
+kicker:'استشارات إدارية وتدريب مؤسسي في الكويت والخليج',h1:'نرسم مع مؤسستك أفقها القادم',
+lead:'نساعد الشركات والجهات الحكومية على اتخاذ قرارات أوضح، وتنظيم أعمالها، وبناء فرق قادرة على التنفيذ.',
+cTag:'الاستشارات',cH:'نشخّص، نخطط، ونرافقك في التنفيذ',cP:'فريق من المستشارين يعمل معك من التشخيص حتى قياس النتائج.',
+tTag:'التدريب',tH:'برامج عملية مصممة لفريقك',tP:'برامج حضورية وعن بُعد بالعربي والإنجليزي، تُبنى على احتياج مؤسستك.',
+allC:'كل خدمات الاستشارات',allT:'كل البرامج التدريبية',
+stats:[['14','سنة من العمل'],['180+','مشروعاً استشارياً'],['9,500','متدرب ومتدربة'],['60+','عميلاً في الخليج']],
+statsNote:'أرقام توضيحية لموقع تجريبي.',
+projH:'مشاريع مختارة',projP:'نماذج من أعمالنا مع جهات في قطاعات مختلفة.',
+partH:'عملاء وشركاء',partP:'جهات وثقت بنا في رحلة التطوير.',
+newsH:'آخر الأخبار',newsP:'مستجدات أُفُق وبرامجها القادمة.',
+ctaH:'لديك مشروع أو احتياج تدريبي؟',ctaP:'أرسل لنا التفاصيل، ونعود إليك بعرض واضح خلال يومي عمل.',
+aboutH:'من نحن',aboutP:'شركة كويتية للاستشارات الإدارية والتدريب، تأسست لتكون شريكاً قريباً من المؤسسات في قراراتها الكبيرة.',
+story:'قصتنا',storyT:['بدأت أُفُق بفريق صغير من المستشارين يؤمن بأن الاستشارة الجيدة لا تنتهي بتقرير، بل بتغيير يراه الناس في عملهم اليومي.','اليوم نعمل مع جهات حكومية وشركات خاصة في الكويت ودول الخليج، ونجمع بين الاستشارة والتدريب في رحلة واحدة: نفهم الواقع، نصمم الحل، ندرّب الفريق، ثم نقيس الأثر.'],
+mission:'رسالتنا',missionT:'تمكين المؤسسات من النمو المستدام عبر حلول إدارية عملية وتدريب يصنع فرقاً حقيقياً.',
+vision:'رؤيتنا',visionT:'أن نكون الشريك الأول للمؤسسات الخليجية في التطوير الإداري وبناء القدرات.',
+approach:'منهجيتنا',steps:[['التشخيص','نفهم الواقع بالأرقام والمقابلات'],['التصميم','نبني الحل مع فريقك لا عنه'],['التنفيذ','نرافق التطبيق وندرّب المسؤولين'],['القياس','نقيس الأثر ونحسّن باستمرار']],
+values:'قيمنا',vals:[['الوضوح','نقول ما نراه بصدق ولغة بسيطة'],['الشراكة','نعمل كجزء من فريقك'],['الأثر','نقيس نجاحنا بنتائجك'],['الالتزام','مواعيد محددة وجودة ثابتة']],
+team:'فريق القيادة',teamNote:'أسماء وأدوار توضيحية.',
+cIntro:'خدمات استشارية تغطي الاستراتيجية والتنظيم والأداء والتحول الرقمي.',
+tIntro:'برامج تدريبية عملية، قابلة للتخصيص، تُقدَّم حضورياً في الكويت أو عن بُعد.',
+cal:'الدورات القادمة',calCols:['البرنامج','التاريخ','المدة','الطريقة'],
+deliver:'ماذا نقدّم',outcome:'النتيجة المتوقعة',dur:'المدة',fmt:'الطريقة',lng:'اللغة',aud:'الفئة المستهدفة',
+projIntro:'نماذج من مشاريعنا الاستشارية والتدريبية.',all:'الكل',client:'العميل',year:'السنة',sector:'القطاع',scope:'نطاق العمل',result:'النتيجة',
+clientsIntro:'نفخر بالعمل مع جهات من القطاعين العام والخاص.',clientsH:'من عملائنا',partnersH:'شركاؤنا في التدريب والمعرفة',namesNote:'جميع الأسماء خيالية لأغراض العرض.',
+newsIntro:'أخبار الشركة، إطلاق البرامج، ومقالات من فريق أُفُق.',
+qIntro:'أخبرنا عن احتياجك، ويمكنك إرفاق ملف مثل كراسة الشروط أو وصف المشروع.',
+f:{name:'الاسم الكامل',company:'الجهة / الشركة',email:'البريد الإلكتروني',phone:'رقم الهاتف',type:'نوع الخدمة',types:['استشارات','تدريب','استشارات وتدريب','غير ذلك'],budget:'الميزانية التقريبية',budgets:['أقل من 5,000 د.ك','5,000 - 15,000 د.ك','أكثر من 15,000 د.ك','غير محددة'],
+msg:'تفاصيل الطلب',file:'إرفاق ملف (اختياري)',fileHint:'PDF أو Word أو صورة، حتى 10 ميجابايت',fileBtn:'اسحب الملف هنا أو اضغط للاختيار',send:'إرسال الطلب',req:'مطلوب',
+errReq:'يرجى تعبئة الحقول المطلوبة.',errMail:'البريد الإلكتروني غير صحيح.',errFile:'الملف أكبر من 10 ميجابايت أو نوعه غير مدعوم.',
+okH:'وصلنا طلبك، شكراً لك',okP:'هذا موقع تجريبي، لذلك لم يُرسل شيء فعلياً. في نسخة ووردبريس يصل الطلب والملف المرفق إلى بريد الشركة مباشرة، ويصل العميل بريد تأكيد.',again:'إرسال طلب آخر'},
+contact:'تواصل معنا',addr:'برج تجريبي، شرق، مدينة الكويت',hours:'الأحد - الخميس، 8 ص - 4 م',
+waH:'أُفُق',waMsg:'مرحباً، كيف نقدر نساعدك؟',waBtn:'ابدأ المحادثة',waNote:'رقم توضيحي. في الموقع الحقيقي يفتح الزر واتساب برقم الشركة.',
+profH:'ملف شركة أُفُق',profP:'نظرة سريعة على الشركة وخدماتها.',profNote:'في نسخة ووردبريس يحمّل هذا الزر ملف الشركة بصيغة PDF.',profL:['14 سنة','180+ مشروع','9,500 متدرب'],
+footAbout:'استشارات إدارية وتدريب مؤسسي لجهات الكويت والخليج.',quick:'روابط',services:'الخدمات',
+demo:'موقع تجريبي لمعرض الأعمال. أُفُق شركة غير حقيقية وكل المحتوى توضيحي.',by:'تصميم وتطوير: حسام سيوفي',other:'English'},
+en:{brand:'Ofuq',sub:'Advisory & Training',nav:['Home','About','Consulting','Training','Projects','Clients & Partners','News','Request a quote'],
+quote:'Request a quote',profile:'Company profile',more:'View all',read:'Read more',details:'Details',back:'Back',home:'Home',
+kicker:'Management consulting and corporate training in Kuwait and the Gulf',h1:'Shaping your organization’s next horizon',
+lead:'We help companies and government entities make clearer decisions, organize their operations and build teams that deliver.',
+cTag:'Consulting',cH:'We diagnose, plan, and stay with you through delivery',cP:'Consultants who work alongside you from diagnosis to measured results.',
+tTag:'Training',tH:'Practical programs built for your team',tP:'In-person and online programs in Arabic and English, shaped around your needs.',
+allC:'All consulting services',allT:'All training programs',
+stats:[['14','years in practice'],['180+','consulting projects'],['9,500','trainees'],['60+','Gulf clients']],
+statsNote:'Illustrative figures for a demo site.',
+projH:'Selected projects',projP:'Examples of our work across sectors.',
+partH:'Clients & partners',partP:'Organizations that trusted us with their growth.',
+newsH:'Latest news',newsP:'Updates from Ofuq and upcoming programs.',
+ctaH:'Have a project or a training need?',ctaP:'Send us the details and we’ll come back with a clear proposal within two working days.',
+aboutH:'About us',aboutP:'A Kuwaiti management consulting and training firm, built to stay close to organizations through their biggest decisions.',
+story:'Our story',storyT:['Ofuq started as a small team of consultants who believed good advice doesn’t end with a report. It ends with change people feel in their daily work.','Today we work with government entities and private companies across Kuwait and the Gulf, combining consulting and training in one journey: understand the reality, design the solution, train the team, then measure the impact.'],
+mission:'Mission',missionT:'Enable organizations to grow sustainably through practical management solutions and training that makes a real difference.',
+vision:'Vision',visionT:'To be the first partner for Gulf organizations in management development and capability building.',
+approach:'Our approach',steps:[['Diagnose','Understand the reality through data and interviews'],['Design','Build the solution with your team, not for it'],['Deliver','Support rollout and train the owners'],['Measure','Track impact and keep improving']],
+values:'Our values',vals:[['Clarity','We say what we see, honestly and simply'],['Partnership','We work as part of your team'],['Impact','We measure success by your results'],['Commitment','Clear timelines, consistent quality']],
+team:'Leadership team',teamNote:'Illustrative names and roles.',
+cIntro:'Advisory services across strategy, organization, performance and digital transformation.',
+tIntro:'Practical, customizable programs delivered in Kuwait or online.',
+cal:'Upcoming sessions',calCols:['Program','Date','Duration','Format'],
+deliver:'What we deliver',outcome:'Expected outcome',dur:'Duration',fmt:'Format',lng:'Language',aud:'Audience',
+projIntro:'Examples of our consulting and training engagements.',all:'All',client:'Client',year:'Year',sector:'Sector',scope:'Scope',result:'Result',
+clientsIntro:'We are proud to work with public and private sector organizations.',clientsH:'Some of our clients',partnersH:'Training & knowledge partners',namesNote:'All names are fictional, for demonstration.',
+newsIntro:'Company news, program launches and insights from the Ofuq team.',
+qIntro:'Tell us what you need. You can attach a file such as an RFP or a project brief.',
+f:{name:'Full name',company:'Organization',email:'Email',phone:'Phone',type:'Service type',types:['Consulting','Training','Consulting & training','Other'],budget:'Approximate budget',budgets:['Under KWD 5,000','KWD 5,000 - 15,000','Over KWD 15,000','Not set'],
+msg:'Request details',file:'Attach a file (optional)',fileHint:'PDF, Word or image, up to 10 MB',fileBtn:'Drop a file here or tap to choose',send:'Send request',req:'required',
+errReq:'Please fill in the required fields.',errMail:'Please enter a valid email.',errFile:'The file is over 10 MB or not a supported type.',
+okH:'Thank you, we received your request',okP:'This is a demo site, so nothing was actually sent. In the WordPress version the request and its attachment go straight to the company inbox, and the client gets a confirmation email.',again:'Send another request'},
+contact:'Contact us',addr:'Demo Tower, Sharq, Kuwait City',hours:'Sun - Thu, 8 AM - 4 PM',
+waH:'Ofuq',waMsg:'Hello, how can we help you?',waBtn:'Start chat',waNote:'Sample number. On a live site this opens WhatsApp with the company’s number.',
+profH:'Ofuq company profile',profP:'A quick look at the company and its services.',profNote:'In the WordPress version this button downloads the PDF profile.',profL:['14 years','180+ projects','9,500 trainees'],
+footAbout:'Management consulting and corporate training for organizations in Kuwait and the Gulf.',quick:'Links',services:'Services',
+demo:'Portfolio demo site. Ofuq is a fictional company and all content is illustrative.',by:'Design & development: Hussam Seyofi',other:'العربية'}};
+
+const ROUTES=['home','about','consulting','training','projects','clients','news','quote'];
+
+const CONS=[
+{id:'c1',i:'compass',ar:['الاستراتيجية والتخطيط','بناء خطط استراتيجية واقعية قابلة للقياس، من الرؤية حتى المبادرات.'],en:['Strategy & planning','Realistic, measurable strategic plans from vision to initiatives.'],
+d:{ar:['تحليل الوضع الحالي والبيئة الخارجية','ورش عمل لصياغة الرؤية والأهداف','خطة مبادرات بميزانيات ومسؤوليات','لوحة متابعة ربع سنوية'],en:['Current state and market analysis','Workshops to shape vision and goals','Initiative plan with budgets and owners','Quarterly tracking dashboard']},o:{ar:'خطة واضحة يعرف كل مدير دوره فيها.',en:'A clear plan where every manager knows their role.'}},
+{id:'c2',i:'layers',ar:['التطوير التنظيمي','إعادة تصميم الهياكل والأدوار والإجراءات لتعمل المؤسسة بسلاسة.'],en:['Organizational development','Redesign structures, roles and processes so the organization runs smoothly.'],
+d:{ar:['مراجعة الهيكل التنظيمي','بطاقات وصف وظيفي','توثيق الإجراءات وتبسيطها','مصفوفة الصلاحيات'],en:['Org structure review','Job descriptions','Process mapping and simplification','Authority matrix']},o:{ar:'أدوار واضحة وقرارات أسرع.',en:'Clear roles and faster decisions.'}},
+{id:'c3',i:'chart',ar:['إدارة الأداء ومؤشراته','أنظمة مؤشرات أداء تربط عمل الأفراد بأهداف المؤسسة.'],en:['Performance management','KPI systems that link individual work to organizational goals.'],
+d:{ar:['مكتبة مؤشرات أداء','بطاقات أداء للإدارات','دورة تقييم سنوية','تدريب المقيّمين'],en:['KPI library','Department scorecards','Annual review cycle','Evaluator training']},o:{ar:'قياس عادل يعرف الموظف معاييره مسبقاً.',en:'Fair measurement with criteria known in advance.'}},
+{id:'c4',i:'shield',ar:['الحوكمة والامتثال','أطر حوكمة ولوائح تحمي المؤسسة وتنظّم قراراتها.'],en:['Governance & compliance','Governance frameworks and policies that protect and guide decisions.'],
+d:{ar:['دليل الحوكمة','لوائح مجلس الإدارة واللجان','سياسات تعارض المصالح','خطة إدارة المخاطر'],en:['Governance manual','Board and committee charters','Conflict of interest policies','Risk management plan']},o:{ar:'قرارات موثقة ومسؤوليات محددة.',en:'Documented decisions and defined accountability.'}},
+{id:'c5',i:'chip',ar:['استشارات التحول الرقمي','خارطة طريق رقمية تبدأ من احتياج العمل لا من التقنية.'],en:['Digital transformation advisory','A digital roadmap that starts from business needs, not technology.'],
+d:{ar:['تقييم النضج الرقمي','أولويات الأتمتة','اختيار الأنظمة والموردين','إدارة التغيير'],en:['Digital maturity assessment','Automation priorities','System and vendor selection','Change management']},o:{ar:'استثمار تقني يعود بأثر واضح.',en:'Technology spend with visible returns.'}},
+{id:'c6',i:'scale',ar:['دراسات الجدوى','دراسات مالية وتشغيلية تساعدك على قرار الاستثمار.'],en:['Feasibility studies','Financial and operational studies that support investment decisions.'],
+d:{ar:['دراسة السوق','النموذج المالي والسيناريوهات','الخطة التشغيلية','توصية نهائية'],en:['Market study','Financial model and scenarios','Operating plan','Final recommendation']},o:{ar:'قرار استثماري مبني على أرقام.',en:'An investment decision built on numbers.'}}];
+
+const TRAIN=[
+{id:'t1',i:'users',ar:['القيادة للمدراء الجدد','الانتقال من موظف متميز إلى قائد فريق.'],en:['Leadership for new managers','From strong performer to team leader.'],dur:{ar:'5 أيام',en:'5 days'},fmt:{ar:'حضوري',en:'In person'},aud:{ar:'المدراء ورؤساء الأقسام الجدد',en:'New managers and section heads'},
+d:{ar:['أساليب القيادة','التفويض والمتابعة','الحوارات الصعبة','بناء ثقة الفريق'],en:['Leadership styles','Delegation and follow-up','Difficult conversations','Building team trust']}},
+{id:'t2',i:'flag',ar:['إدارة المشاريع الاحترافية','أدوات عملية لتخطيط المشاريع وضبطها، مع تحضير لاختبار PMP.'],en:['Professional project management','Practical tools to plan and control projects, with PMP exam prep.'],dur:{ar:'5 أيام',en:'5 days'},fmt:{ar:'حضوري / عن بُعد',en:'In person / Online'},aud:{ar:'مدراء المشاريع وأعضاء فرقها',en:'Project managers and team members'},
+d:{ar:['نطاق المشروع وجدولته','إدارة المخاطر','التكلفة والجودة','محاكاة أسئلة الاختبار'],en:['Scope and scheduling','Risk management','Cost and quality','Exam question practice']}},
+{id:'t3',i:'target',ar:['ورشة التخطيط الاستراتيجي','ورشة تطبيقية يخرج منها الفريق بمسودة خطته.'],en:['Strategic planning workshop','A hands-on workshop where teams leave with a draft plan.'],dur:{ar:'3 أيام',en:'3 days'},fmt:{ar:'حضوري',en:'In person'},aud:{ar:'الإدارة العليا والوسطى',en:'Senior and middle management'},
+d:{ar:['تحليل SWOT','صياغة الأهداف','المبادرات والمؤشرات','خطة التنفيذ'],en:['SWOT analysis','Writing objectives','Initiatives and KPIs','Execution plan']}},
+{id:'t4',i:'smile',ar:['التميز في تجربة العملاء','بناء ثقافة خدمة تجعل العميل يعود.'],en:['Customer experience excellence','Build a service culture that brings customers back.'],dur:{ar:'يومان',en:'2 days'},fmt:{ar:'حضوري / عن بُعد',en:'In person / Online'},aud:{ar:'فرق خدمة العملاء والمبيعات',en:'Customer service and sales teams'},
+d:{ar:['رحلة العميل','التعامل مع الشكاوى','معايير الخدمة','قياس الرضا'],en:['Customer journey','Handling complaints','Service standards','Measuring satisfaction']}},
+{id:'t5',i:'data',ar:['اتخاذ القرار بالبيانات','قراءة الأرقام وتحويلها إلى قرارات.'],en:['Data-driven decision making','Read the numbers and turn them into decisions.'],dur:{ar:'3 أيام',en:'3 days'},fmt:{ar:'عن بُعد',en:'Online'},aud:{ar:'المدراء والمحللون',en:'Managers and analysts'},
+d:{ar:['أساسيات التحليل','لوحات المتابعة','قراءة المؤشرات','عرض النتائج'],en:['Analysis basics','Dashboards','Reading indicators','Presenting results']}},
+{id:'t6',i:'gavel',ar:['الحوكمة لأعضاء المجالس','دور المجلس ومسؤولياته وأفضل الممارسات.'],en:['Governance for board members','Board roles, duties and best practice.'],dur:{ar:'يومان',en:'2 days'},fmt:{ar:'حضوري',en:'In person'},aud:{ar:'أعضاء مجالس الإدارة واللجان',en:'Board and committee members'},
+d:{ar:['مسؤوليات المجلس','اللجان وأدوارها','تعارض المصالح','تقييم أداء المجلس'],en:['Board duties','Committees and roles','Conflicts of interest','Board evaluation']}}];
+
+const CAL=[['t1','2027-01-17'],['t2','2027-02-07'],['t4','2027-02-21'],['t3','2027-03-07'],['t5','2027-03-21']];
+
+const SECT={gov:{ar:'حكومي',en:'Government'},energy:{ar:'طاقة',en:'Energy'},retail:{ar:'تجزئة',en:'Retail'},fin:{ar:'مالي',en:'Finance'},log:{ar:'لوجستي',en:'Logistics'}};
+const PROJ=[
+{id:'p1',s:'gov',y:2026,ar:['إعادة هيكلة الخدمات المساندة','جهة حكومية خدمية','مراجعة الهيكل والإجراءات لإدارات الموارد البشرية والمشتريات والمالية.','تقليص خطوات اعتماد المشتريات من 9 إلى 5.'],en:['Support services restructuring','A government service entity','Review of structure and processes for HR, procurement and finance.','Procurement approval steps cut from 9 to 5.']},
+{id:'p2',s:'retail',y:2025,ar:['نظام مؤشرات أداء لمجموعة تجزئة','مجموعة تجزئة خليجية','بناء بطاقات أداء لـ 40 فرعاً وربطها بالحوافز.','متابعة شهرية موحّدة لكل الفروع.'],en:['KPI system for a retail group','A Gulf retail group','Scorecards for 40 branches linked to incentives.','One monthly review across all branches.']},
+{id:'p3',s:'log',y:2025,ar:['أكاديمية القيادة لشركة لوجستية','شركة لوجستية إقليمية','برنامج قيادي من 6 وحدات لـ 120 مشرفاً على مدى عام.','دفعة أولى من 40 مشرفاً أكملت البرنامج.'],en:['Leadership academy for a logistics firm','A regional logistics company','A 6-module leadership program for 120 supervisors over a year.','First cohort of 40 supervisors completed it.']},
+{id:'p4',s:'fin',y:2024,ar:['دليل حوكمة لشركة استثمار','شركة استثمار خاصة','إعداد دليل الحوكمة ولوائح اللجان وسياسة تعارض المصالح.','اعتماد الدليل من مجلس الإدارة.'],en:['Governance manual for an investment firm','A private investment company','Governance manual, committee charters and conflict of interest policy.','Manual approved by the board.']},
+{id:'p5',s:'energy',y:2024,ar:['خارطة طريق رقمية لشركة خدمات طاقة','شركة خدمات نفطية','تقييم النضج الرقمي وتحديد أولويات الأتمتة لثلاث سنوات.','12 مبادرة رقمية مرتبة حسب الأثر.'],en:['Digital roadmap for an energy services firm','An oilfield services company','Digital maturity assessment and a three-year automation plan.','12 digital initiatives ranked by impact.']},
+{id:'p6',s:'gov',y:2023,ar:['خطة استراتيجية خمسية','هيئة عامة','ورش مع الإدارة العليا وبناء خطة 2024-2028 ومؤشراتها.','خطة معتمدة بـ 28 مبادرة.'],en:['Five-year strategic plan','A public authority','Workshops with leadership and a 2024-2028 plan with KPIs.','Approved plan with 28 initiatives.']}];
+
+const CLIENTS=[{ar:'هيئة الخدمات الموحدة',en:'Unified Services Authority'},{ar:'مجموعة الواحة للتجزئة',en:'Al Waha Retail Group'},{ar:'شركة المرفأ اللوجستية',en:'Al Marfa Logistics'},{ar:'بيت الساحل للاستثمار',en:'Sahel Investment House'},{ar:'شركة النجم لخدمات الطاقة',en:'Najm Energy Services'},{ar:'مؤسسة الرواد التعليمية',en:'Al Rowad Education'},{ar:'بنك الخليج الرقمي',en:'Gulf Digital Bank'},{ar:'شركة البوابة العقارية',en:'Bawaba Real Estate'}];
+const PARTNERS=[{ar:'أكاديمية القيادة الخليجية',en:'Gulf Leadership Academy'},{ar:'معهد المشاريع الحديث',en:'Modern Projects Institute'},{ar:'مركز الجودة المؤسسية',en:'Institutional Quality Center'},{ar:'منصة تعلّم بلس',en:'Taallam Plus'}];
+
+const NEWS=[
+{id:'n1',dt:'2026-12-08',cat:{ar:'برامج',en:'Programs'},ar:['إطلاق برنامج القيادة للمدراء الجدد 2027','نفتح التسجيل في الدفعة الأولى من البرنامج لعام 2027، بمحتوى محدّث وجلسات متابعة فردية.',['يبدأ البرنامج في يناير ويتكون من خمسة أيام حضورية، تليها جلستا متابعة فرديتان لكل مشارك بعد شهر من التدريب.','أضفنا هذا العام وحدة عن قيادة الفرق الهجينة، بعد أن أصبح العمل المرن جزءاً ثابتاً من أغلب المؤسسات.']],en:['Leadership for New Managers 2027 launches','Registration is open for the first 2027 cohort, with updated content and one-to-one follow-up sessions.',['The program starts in January with five in-person days, followed by two individual follow-up sessions a month after training.','This year we added a module on leading hybrid teams, now that flexible work is a fixed part of most organizations.']]},
+{id:'n2',dt:'2026-11-20',cat:{ar:'أخبار الشركة',en:'Company'},ar:['أُفُق تفتتح قاعة تدريب جديدة','قاعة مجهزة لـ 30 متدرباً مع تقنيات التدريب الهجين.',['تتسع القاعة الجديدة لثلاثين متدرباً، ومجهزة بكاميرات وشاشات تسمح بمشاركة متدربين عن بُعد في نفس الجلسة.','نستضيف فيها برامجنا العامة، ويمكن للجهات حجزها لبرامجها الخاصة.']],en:['Ofuq opens a new training hall','A hall for 30 trainees, equipped for hybrid sessions.',['The new hall seats thirty trainees and is equipped with cameras and screens so remote participants can join the same session.','It hosts our public programs, and organizations can book it for their own.']]},
+{id:'n3',dt:'2026-10-30',cat:{ar:'مقالات',en:'Insights'},ar:['خمسة أخطاء شائعة في بناء مؤشرات الأداء','لماذا تفشل بعض أنظمة المؤشرات، وكيف تتجنب ذلك في مؤسستك.',['أكثر خطأ نراه هو كثرة المؤشرات: عشرات الأرقام لا يتابعها أحد. ابدأ بعدد قليل يرتبط مباشرة بالأهداف.','الخطأ الثاني هو قياس ما يسهل قياسه بدلاً مما يهم. اسأل دائماً: ما القرار الذي سيتغير لو تغير هذا الرقم؟']],en:['Five common mistakes when building KPIs','Why some KPI systems fail, and how to avoid it in your organization.',['The most common mistake we see is too many indicators: dozens of numbers no one follows. Start with a few that tie directly to goals.','The second is measuring what is easy instead of what matters. Always ask: which decision changes if this number changes?']]},
+{id:'n4',dt:'2026-09-14',cat:{ar:'برامج',en:'Programs'},ar:['برنامج الحوكمة لأعضاء المجالس بنسخة إنجليزية','نسخة جديدة من البرنامج باللغة الإنجليزية للمجالس متعددة الجنسيات.',['استجابة لطلبات عملائنا، أصبح البرنامج متاحاً بالإنجليزية بنفس المحتوى والحالات العملية.','يمكن تقديمه داخل المؤسسة لأعضاء المجلس واللجان معاً.']],en:['Board governance program now in English','A new English edition for multinational boards.',['Following client requests, the program is now available in English with the same content and case studies.','It can be delivered in-house for board and committee members together.']]}];
+
+let lang='ar';
+try{lang=localStorage.getItem('ofuq-lang')||'ar'}catch(e){}
+const T=()=>UI[lang];
+const L=o=>o[lang];
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString(lang==='ar'?'ar-KW':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+
+const heroArt=()=>`<svg class="art" viewBox="0 0 640 470" role="img" aria-label="${lang==='ar'?'شمس تشرق فوق أفق مدينة':'A sun rising over a city horizon'}">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2340"/><stop offset="1" stop-color="#1d3a64"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1f3a"/><stop offset="1" stop-color="#0a1830"/></linearGradient></defs>
+<rect width="640" height="470" fill="url(#sky)"/>
+${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${60+i*58}" cy="60" r="1.6" fill="#ffffff30"/><circle cx="${88+i*58}" cy="112" r="1.2" fill="#ffffff20"/>`).join('')}
+<circle cx="320" cy="330" r="210" fill="none" stroke="#c9a35c" stroke-opacity=".14" stroke-width="2"/>
+<circle cx="320" cy="330" r="165" fill="none" stroke="#c9a35c" stroke-opacity=".24" stroke-width="2"/>
+<circle cx="320" cy="330" r="122" fill="#c9a35c" fill-opacity=".18"/>
+<circle cx="320" cy="330" r="86" fill="#c9a35c"/>
+<g fill="#132c50">
+<rect x="20" y="236" width="46" height="94"/><rect x="72" y="200" width="38" height="130"/><rect x="116" y="252" width="54" height="78"/><rect x="176" y="176" width="30" height="154"/><path d="M176 176l15-24 15 24z"/>
+<rect x="432" y="190" width="40" height="140"/><rect x="478" y="230" width="56" height="100"/><rect x="540" y="160" width="34" height="170"/><path d="M540 160l17-30 17 30z"/><rect x="580" y="246" width="60" height="84"/>
+</g>
+<g fill="#c9a35c" fill-opacity=".75">${[[80,214],[94,214],[80,234],[94,262],[182,196],[182,224],[194,252],[440,206],[456,206],[440,238],[456,270],[548,182],[562,214],[548,246],[488,246],[510,270],[30,252],[130,268],[592,262]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="9"/>`).join('')}</g>
+<rect y="330" width="640" height="140" fill="url(#sea)"/>
+<path d="M0 330H640" stroke="#c9a35c" stroke-width="2.5"/>
+${[[352,150],[368,118],[386,90],[404,62],[422,40],[440,24]].map(([y,w],i)=>`<rect x="${320-w/2}" y="${y}" width="${w}" height="${i<2?4:3}" rx="2" fill="#c9a35c" fill-opacity="${.8-i*.12}"/>`).join('')}
+${[[70,360,60],[520,374,70],[150,400,40],[470,420,50],[230,440,34]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="2" rx="1" fill="#ffffff22"/>`).join('')}
+</svg>`;
+
+const cover=(p,k)=>{const h=[40,70,55,90,62,48];return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="170" fill="#0f2340"/>
+<circle cx="${80+k*48}" cy="122" r="${36+k*4}" fill="#c9a35c" fill-opacity="${.85-k*.08}"/>
+${h.map((v,i)=>`<rect x="${170+i*36}" y="${122-v-((i+k)%3)*10}" width="26" height="${v+((i+k)%3)*10}" fill="${i%2?'#1d3a64':'#163056'}"/>`).join('')}
+<rect y="122" width="400" height="48" fill="#0a1830"/><path d="M0 122H400" stroke="#c9a35c" stroke-width="2"/></svg>`};
+
+const deco=`<svg class="deco" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="190" r="140" fill="none" stroke="#c9a35c" stroke-opacity=".35" stroke-width="2"/><circle cx="150" cy="190" r="95" fill="none" stroke="#c9a35c" stroke-opacity=".5" stroke-width="2"/><circle cx="150" cy="190" r="52" fill="#c9a35c" fill-opacity=".55"/></svg>`;
+
+const pageHead=(title,intro,crumb)=>`<section class="ph">${deco}<div class="wrap">${crumb?`<a class="crumb" href="#${crumb[0]}">${crumb[1]}</a>`:''}<h1>${title}</h1>${intro?`<p>${intro}</p>`:''}</div></section>`;
+
+const consCard=c=>`<a class="card rv" href="#${c.id}">${ic(c.i)}<h3>${L(c)[0]}</h3><p>${L(c)[1]}</p><span class="more">${T().details}</span></a>`;
+const trainCard=c=>`<a class="card rv" href="#${c.id}">${ic(c.i)}<h3>${L(c)[0]}</h3><p>${L(c)[1]}</p><div class="meta"><span class="chip">${L(c.dur)}</span><span class="chip">${L(c.fmt)}</span></div></a>`;
+const projCard=(p,k)=>`<a class="card proj rv" href="#${p.id}" data-s="${p.s}"><div class="cover">${cover(p,k%6)}</div><div class="body"><div class="sector">${L(SECT[p.s])} · ${p.y}</div><h3>${L(p)[0]}</h3><p>${L(p)[2]}</p></div></a>`;
+const newsCard=n=>`<a class="card news rv" href="#${n.id}"><div class="date"><em>${L(n.cat)}</em><span>${fmtDate(n.dt)}</span></div><h3>${L(n)[0]}</h3><p>${L(n)[1]}</p><span class="more">${T().read}</span></a>`;
+const wm=(c,k)=>`<div class="wm c${k%4} rv"><i></i><span>${L(c)}</span></div>`;
+const cta=()=>`<section class="cta"><div class="wrap"><div><h2>${T().ctaH}</h2><p>${T().ctaP}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">${T().quote}</a><button class="btn ghost" type="button" data-profile>${T().profile}</button></div></div></section>`;
+
+const V={
+home(){const t=T();return `<section class="hero"><div class="wrap"><div><span class="kicker">${t.kicker}</span><h1>${t.h1}</h1><p class="lead">${t.lead}</p>
+<div class="acts"><a class="btn" href="#quote">${t.quote}</a><button class="btn ghost" type="button" data-profile>${t.profile}</button></div></div>${heroArt()}</div></section>
+<section class="split"><div class="rv"><span class="tag">${t.cTag}</span><h2>${t.cH}</h2><p>${t.cP}</p><ul>${CONS.slice(0,3).map(c=>`<li>${L(c)[0]}</li>`).join('')}</ul><a class="btn" href="#consulting">${t.allC}</a></div>
+<div class="rv"><span class="tag">${t.tTag}</span><h2>${t.tH}</h2><p>${t.tP}</p><ul>${TRAIN.slice(0,3).map(c=>`<li>${L(c)[0]}</li>`).join('')}</ul><a class="btn ghost" href="#training">${t.allT}</a></div></section>
+<section class="stats"><div class="wrap">${t.stats.map(([n,l])=>`<div class="stat rv"><b>${n}</b><span>${l}</span></div>`).join('')}</div><div class="wrap"><p class="note" style="margin:0 0 18px">${t.statsNote}</p></div></section>
+<section class="band"><div class="wrap"><div class="head"><div><h2>${t.projH}</h2><p>${t.projP}</p></div><a class="more" href="#projects">${t.more}</a></div><div class="grid">${PROJ.slice(0,3).map(projCard).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><div class="head"><div><h2>${t.partH}</h2><p>${t.partP}</p></div><a class="more" href="#clients">${t.more}</a></div><div class="logos">${CLIENTS.slice(0,6).map(wm).join('')}</div><p class="note">${t.namesNote}</p></div></section>
+<section class="band"><div class="wrap"><div class="head"><div><h2>${t.newsH}</h2><p>${t.newsP}</p></div><a class="more" href="#news">${t.more}</a></div><div class="grid">${NEWS.slice(0,3).map(newsCard).join('')}</div></div></section>${cta()}`},
+about(){const t=T();return pageHead(t.aboutH,t.aboutP)+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.story}</h2>${t.storyT.map(p=>`<p>${p}</p>`).join('')}</div>
+<div class="panel rv"><h3>${t.mission}</h3><p>${t.missionT}</p><h3>${t.vision}</h3><p style="margin:0">${t.visionT}</p></div></div></section>
+<section class="band alt"><div class="wrap"><h2>${t.approach}</h2><div class="steps">${t.steps.map(([b,s],i)=>`<div class="rv ${i===0?'lit':''}"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>${t.values}</h2><div class="vals">${t.vals.map(([b,s])=>`<div class="rv"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${t.team}</h2><div class="team">${[['ف ع','Faisal Al-Omar','فيصل العمر','الشريك الإداري','Managing Partner'],['ن ص','Noura Al-Sabah','نورة الصباح','مديرة الاستشارات','Head of Consulting'],['ي ح','Yousef Al-Hamad','يوسف الحمد','مدير التدريب','Head of Training'],['ر م','Reem Al-Mutairi','ريم المطيري','مديرة العمليات','Operations Director']].map(([a,en,ar,rar,ren])=>`<div class="person rv"><div class="av">${lang==='ar'?a:en.split(' ').map(w=>w[0]).join('').replace('-','').slice(0,2)}</div><b>${lang==='ar'?ar:en}</b><span>${lang==='ar'?rar:ren}</span></div>`).join('')}</div><p class="note">${t.teamNote}</p></div></section>`+cta()},
+consulting(){const t=T();return pageHead(t.nav[2],t.cIntro)+`<section class="band"><div class="wrap"><div class="grid">${CONS.map(consCard).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${t.approach}</h2><div class="steps">${t.steps.map(([b,s],i)=>`<div class="rv lit"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>`+cta()},
+training(){const t=T();return pageHead(t.nav[3],t.tIntro)+`<section class="band"><div class="wrap"><div class="grid">${TRAIN.map(trainCard).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${t.cal}</h2><table class="stack"><thead><tr>${t.calCols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CAL.map(([id,d])=>{const p=TRAIN.find(x=>x.id===id);return `<tr><td><a href="#${id}" style="font-weight:600">${L(p)[0]}</a></td><td>${fmtDate(d)}</td><td>${L(p.dur)}</td><td>${L(p.fmt)}</td></tr>`}).join('')}</tbody></table></div></section>`+cta()},
+projects(){const t=T();return pageHead(t.nav[4],t.projIntro)+`<section class="band"><div class="wrap"><div class="filters" role="group">${[['all',t.all],...Object.entries(SECT).map(([k,v])=>[k,L(v)])].map(([k,v],i)=>`<button type="button" data-f="${k}" class="${i?'':'on'}" aria-pressed="${!i}">${v}</button>`).join('')}</div><div class="grid" id="pgrid">${PROJ.map(projCard).join('')}</div></div></section>`+cta()},
+clients(){const t=T();return pageHead(t.nav[5],t.clientsIntro)+`<section class="band"><div class="wrap"><h2>${t.clientsH}</h2><div class="logos">${CLIENTS.map(wm).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${t.partnersH}</h2><div class="logos">${PARTNERS.map((c,k)=>wm(c,k+1)).join('')}</div><p class="note">${t.namesNote}</p></div></section>`+cta()},
+news(){const t=T();return pageHead(t.nav[6],t.newsIntro)+`<section class="band"><div class="wrap"><div class="grid">${NEWS.map(newsCard).join('')}</div></div></section>`},
+quote(){const t=T(),f=t.f;const rq=`<i aria-label="${f.req}">*</i>`;return pageHead(t.nav[7],t.qIntro)+`<section class="band"><div class="wrap two">
+<form id="qform" novalidate>
+<div class="f"><label for="q-name">${f.name} ${rq}</label><input id="q-name" name="name" autocomplete="name" required></div>
+<div class="f"><label for="q-company">${f.company}</label><input id="q-company" name="company" autocomplete="organization"></div>
+<div class="f"><label for="q-email">${f.email} ${rq}</label><input id="q-email" name="email" type="email" autocomplete="email" required dir="ltr"></div>
+<div class="f"><label for="q-phone">${f.phone}</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
+<div class="f"><label for="q-type">${f.type} ${rq}</label><select id="q-type" name="type" required><option value=""></option>${f.types.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select></div>
+<div class="f"><label for="q-budget">${f.budget}</label><select id="q-budget" name="budget"><option value=""></option>${f.budgets.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select></div>
+<div class="f full"><label for="q-msg">${f.msg} ${rq}</label><textarea id="q-msg" name="msg" required></textarea></div>
+<div class="f full"><span style="font-weight:600;font-size:15px">${f.file}</span><div class="drop" id="drop"><input id="q-file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" aria-label="${f.file}"><b>${f.fileBtn}</b><small>${f.fileHint}</small><div class="fname" id="fname"></div></div></div>
+<p class="err full" id="qerr" role="alert" style="margin:0;grid-column:1/-1"></p>
+<div class="f full"><button class="btn" type="submit" style="justify-self:start">${f.send}</button></div>
+</form>
+<aside class="panel rv"><h3>${t.contact}</h3><dl class="kv"><div><dt>${lang==='ar'?'العنوان':'Address'}</dt><dd>${t.addr}</dd></div><div><dt>${lang==='ar'?'الهاتف':'Phone'}</dt><dd dir="ltr">+965 0000 0000</dd></div><div><dt>${lang==='ar'?'البريد':'Email'}</dt><dd dir="ltr">info@ofuq.example</dd></div><div><dt>${lang==='ar'?'ساعات العمل':'Hours'}</dt><dd>${t.hours}</dd></div></dl>
+<button class="btn ghost" type="button" data-profile style="margin-top:20px;width:100%">${t.profile}</button></aside></div></section>`}};
+
+const detail=id=>{const t=T();let c=CONS.find(x=>x.id===id);
+if(c)return pageHead(L(c)[0],L(c)[1],['consulting',t.nav[2]])+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.deliver}</h2><ul class="ticks">${L(c.d).map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#consulting">${t.back}</a></div><div class="panel rv"><h3>${t.outcome}</h3><p>${L(c.o)}</p><a class="btn" href="#quote">${t.quote}</a></div></div></section>`;
+c=TRAIN.find(x=>x.id===id);
+if(c)return pageHead(L(c)[0],L(c)[1],['training',t.nav[3]])+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.deliver}</h2><ul class="ticks">${L(c.d).map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#training">${t.back}</a></div><div class="panel rv"><dl class="kv"><div><dt>${t.dur}</dt><dd>${L(c.dur)}</dd></div><div><dt>${t.fmt}</dt><dd>${L(c.fmt)}</dd></div><div><dt>${t.lng}</dt><dd>${lang==='ar'?'العربية / الإنجليزية':'Arabic / English'}</dd></div><div><dt>${t.aud}</dt><dd>${L(c.aud)}</dd></div></dl><a class="btn" href="#quote" style="margin-top:20px">${t.quote}</a></div></div></section>`;
+c=PROJ.find(x=>x.id===id);
+if(c){const k=PROJ.indexOf(c);return pageHead(L(c)[0],'',['projects',t.nav[4]])+`<section class="band"><div class="wrap two"><div class="rv"><div class="card proj" style="margin-bottom:24px"><div class="cover" style="height:240px">${cover(c,k)}</div></div><h2>${t.scope}</h2><p>${L(c)[2]}</p><h2>${t.result}</h2><p>${L(c)[3]}</p><a class="back" href="#projects">${t.back}</a></div><div class="panel rv"><dl class="kv"><div><dt>${t.client}</dt><dd>${L(c)[1]}</dd></div><div><dt>${t.sector}</dt><dd>${L(SECT[c.s])}</dd></div><div><dt>${t.year}</dt><dd>${c.y}</dd></div></dl><a class="btn" href="#quote" style="margin-top:20px">${t.quote}</a></div></div></section>`}
+c=NEWS.find(x=>x.id===id);
+if(c)return pageHead(L(c)[0],'',['news',t.nav[6]])+`<section class="band"><div class="wrap"><div class="article rv"><div class="news"><div class="date"><em>${L(c.cat)}</em><span>${fmtDate(c.dt)}</span></div></div><p style="font-weight:600">${L(c)[1]}</p>${L(c)[2].map(p=>`<p>${p}</p>`).join('')}<a class="back" href="#news">${t.back}</a></div></div></section>`;
+return null};
+
+const navHtml=cur=>T().nav.slice(0,7).map((n,i)=>`<a href="#${ROUTES[i]}" class="${cur===ROUTES[i]?'on':''}">${n}</a>`).join('')+`<a href="#quote" class="${cur==='quote'?'on':''}" style="color:var(--gold)">${T().nav[7]}</a>`;
+
+const footHtml=()=>{const t=T();return `<div class="cols"><div><h4>${t.brand} ${t.sub}</h4><p>${t.footAbout}</p><p dir="ltr" style="text-align:start">+965 0000 0000<br>info@ofuq.example</p></div>
+<div><h4>${t.quick}</h4>${ROUTES.slice(0,4).map((r,i)=>`<a href="#${r}">${t.nav[i]}</a>`).join('')}</div>
+<div><h4>&nbsp;</h4>${ROUTES.slice(4).map((r,i)=>`<a href="#${r}">${t.nav[i+4]}</a>`).join('')}</div>
+<div><h4>${t.services}</h4>${CONS.slice(0,4).map(c=>`<a href="#${c.id}">${L(c)[0]}</a>`).join('')}</div></div>
+<div class="demo"><span>${t.demo}</span><span>${t.by} · © 2026</span></div>`};
+
+let io;
+const reveal=()=>{io?.disconnect();const els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});els.forEach(e=>io.observe(e))};
+
+let saved=null;
+const route=()=>{let h=location.hash.slice(1)||'home';
+if(document.getElementById('qform'))saved=formState();
+let html=V[h]?V[h]():detail(h);if(!html){h='home';html=V.home()}
+app.innerHTML=html;
+const cur=ROUTES.includes(h)?h:({c:'consulting',t:'training',p:'projects',n:'news'})[h[0]];
+$('#nav').innerHTML=navHtml(cur);$('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+const name=V[h]?T().nav[ROUTES.indexOf(h)]:(app.querySelector('h1')?.textContent||'');
+document.title=(h==='home'?'':name+' | ')+T().brand+' '+T().sub;
+if(h==='quote')bindForm();
+if(h==='projects')bindFilters();
+reveal()};
+
+const formState=()=>{const o={};document.querySelectorAll('#qform input:not([type=file]),#qform select,#qform textarea').forEach(e=>o[e.id]=e.value);return o};
+
+const bindFilters=()=>{document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+document.querySelectorAll('#pgrid .card').forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.s!==b.dataset.f)})};
+
+const OKT=['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','image/png','image/jpeg'];
+const bindForm=()=>{const f=$('#qform'),drop=$('#drop'),fi=$('#q-file'),fn=$('#fname'),err=$('#qerr');
+if(saved){for(const k in saved){const e=document.getElementById(k);if(e)e.value=saved[k]}saved=null}
+const okFile=x=>!x||(x.size<=10*1024*1024&&(OKT.includes(x.type)||/\.(pdf|docx?|png|jpe?g)$/i.test(x.name)));
+const show=()=>{const x=fi.files[0];fn.textContent=x?`${x.name} · ${(x.size/1048576).toFixed(1)} MB`:'';err.textContent=okFile(x)?'':T().f.errFile};
+fi.onchange=show;
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
+f.onsubmit=e=>{e.preventDefault();const t=T().f;const req=[...f.querySelectorAll('[required]')];
+req.forEach(x=>x.setAttribute('aria-invalid',!x.value.trim()));
+if(req.some(x=>!x.value.trim())){err.textContent=t.errReq;req.find(x=>!x.value.trim()).focus();return}
+const em=$('#q-email');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent=t.errMail;em.focus();return}
+if(!okFile(fi.files[0])){err.textContent=t.errFile;return}
+const nm=$('#q-name').value.trim();
+f.reset();f.innerHTML=`<div class="ok" role="status"><h3>${t.okH}</h3><p>${t.okP}</p><button class="btn" type="button" id="again">${t.again}</button></div>`;
+$('#again').onclick=route}};
+
+const openProfile=()=>{const t=T(),d=$('#profile');
+d.innerHTML=`<div class="dh"><div><h2 style="font-size:26px;margin:0 0 6px">${t.profH}</h2><p style="margin:0;color:#c8d1e0">${t.profP}</p></div><button type="button" id="pclose" aria-label="${t.back}">×</button></div>
+<div class="db"><p>${t.aboutP}</p><div class="stats3">${t.profL.map(s=>{const[a,...b]=s.split(' ');return `<div><b>${a}</b>${b.join(' ')}</div>`}).join('')}</div>
+<h3>${t.nav[2]}</h3><p style="color:var(--mut)">${CONS.map(c=>L(c)[0]).join(' · ')}</p><h3>${t.nav[3]}</h3><p style="color:var(--mut)">${TRAIN.map(c=>L(c)[0]).join(' · ')}</p>
+<p class="note">${t.profNote} ${t.statsNote}</p><a class="btn" href="#quote" id="pq">${t.quote}</a></div>`;
+d.showModal();$('#pclose').onclick=()=>d.close();$('#pq').onclick=()=>d.close()};
+$('#profile').addEventListener('click',e=>{if(e.target.id==='profile')e.target.close()});
+
+const waRender=()=>{const t=T();$('#waPop').innerHTML=`<div class="top"><b>${t.waH}</b><button type="button" id="waX" aria-label="${t.back}">×</button></div><div class="msg">${t.waMsg}</div><div class="in"><a class="btn" style="width:100%;background:#25d366;color:#fff" href="https://wa.me/" target="_blank" rel="noopener">${t.waBtn}</a><small>${t.waNote}</small></div>`;$('#waX').onclick=()=>{$('#waPop').hidden=true}};
+$('#waBtn').onclick=()=>{const p=$('#waPop');if(p.hidden)waRender();p.hidden=!p.hidden};
+
+const applyLang=()=>{const t=T();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+$('#brandName').textContent=t.brand;$('#brandSub').textContent=t.sub;$('#langBtn').textContent=lang==='ar'?'EN':'ع';$('#langBtn').setAttribute('aria-label',t.other);
+$('#hdrQuote').textContent=t.quote;$('#foot').innerHTML=footHtml();if(!$('#waPop').hidden)waRender();route()};
+
+$('#langBtn').onclick=()=>{if(document.getElementById('qform'))saved=formState();lang=lang==='ar'?'en':'ar';try{localStorage.setItem('ofuq-lang',lang)}catch(e){}applyLang()};
+$('#menuBtn').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',n.classList.contains('open'))};
+document.addEventListener('click',e=>{if(e.target.closest('[data-profile]'))openProfile()});
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+window.claude?.hot?.snapshot?.(()=>({f:document.getElementById('qform')?formState():saved}));
+const start=d=>{if(d&&d.f)saved=d.f;applyLang()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>
