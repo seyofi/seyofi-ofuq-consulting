@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أُفُق للاستشارات والتدريب | Ofuq Advisory & Training</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A bilingual Arabic and English corporate website demo for a fictional consulting and training company called Ofuq. Visitors browse consulting services, training programs, projects, clients, news and send a quote request with a file attachment. Navy and sandy gold design with cinematic Kuwait waterfront photography, a Sadu pattern band, right-to-left and left-to-right layouts, WhatsApp button and company profile. A portfolio concept for a WordPress corporate theme.">
+<meta name="claude:search" content="A bilingual Arabic and English corporate website demo for a fictional consulting and training company called Ofuq. Visitors browse consulting services, training programs, projects, clients, news and send a quote request with a file attachment. Navy and sandy gold design with cinematic Kuwait waterfront photography, a Sadu pattern band, right-to-left and left-to-right layouts, WhatsApp button, a chat assistant that answers questions and takes quote requests, and company profile. A portfolio concept for a WordPress corporate theme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -205,6 +205,38 @@ dialog::backdrop{background:#0a1830b3}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}a.card,.cover img,.thumb img{transition:none}}
+
+/* chatbot */
+.cb-btn{position:fixed;inset-inline-start:20px;bottom:20px;z-index:50;height:60px;border-radius:30px;padding-inline:14px 20px;background:var(--navy);color:#fff;border:2px solid var(--gold);display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px -8px #0009}
+.cb-btn svg{width:28px;height:28px;flex:none}
+.cb-btn .dot{position:absolute;top:6px;inset-inline-start:42px;width:10px;height:10px;border-radius:50%;background:#25d366;border:2px solid var(--navy)}
+@media(max-width:600px){.cb-btn span{display:none}.cb-btn{width:60px;padding:0;justify-content:center}}
+.cb{position:fixed;inset-inline-start:20px;bottom:92px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -20px #0a1830aa}
+@media(max-width:600px){.cb{inset-inline:8px;width:auto;bottom:86px;height:calc(100dvh - 100px)}}
+.cb-top{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
+.cb-top .av{width:42px;height:42px;margin:0;font-size:0;background:var(--gold)}
+.cb-top b{display:block;font-size:16px}.cb-top small{color:#c8d1e0;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.cb-top small::before{content:"";width:8px;height:8px;border-radius:50%;background:#25d366}
+.cb-top button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer}
+.cb-log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.6;white-space:pre-line}
+.msg.bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-start-start-radius:4px}
+.msg.me{background:var(--navy);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.msg a.go{display:inline-flex;margin-top:8px;font-weight:600;color:var(--gold2);text-decoration:none;white-space:normal}
+.msg ul{margin:6px 0 0;padding-inline-start:18px;white-space:normal}.msg li{margin:3px 0}
+.typing{display:inline-flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.cb-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:var(--paper)}
+.cb-chips button{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:30px;min-height:38px;padding:0 12px;font-size:14px;cursor:pointer}
+.cb-chips button:hover{background:var(--sand)}
+.cb-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--paper)}
+.cb-in input{min-height:46px;border-radius:24px}
+.cb-in button{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--gold);cursor:pointer;display:grid;place-items:center}
+html[dir=rtl] .cb-in button svg{transform:scaleX(-1)}
+.cb-note{font-size:11.5px;color:var(--mut);text-align:center;padding:0 12px 8px;background:var(--paper)}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -231,6 +263,14 @@ dialog::backdrop{background:#0a1830b3}
 <button class="wa" id="waBtn" type="button" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.1-.3-.2-.6-.3z"/></svg></button>
 <div class="pop" id="waPop" hidden></div>
 
+<button class="cb-btn" id="cbBtn" type="button" aria-controls="cb" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a35c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span id="cbBtnTxt">اسأل أُفُق</span><i class="dot"></i></button>
+<section class="cb" id="cb" role="dialog" aria-labelledby="cbTitle" hidden>
+ <div class="cb-top"><div class="av" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 42 42"><rect width="42" height="42" rx="21" fill="#c9a35c"/><path d="M9 27a12 12 0 0 1 24 0" fill="none" stroke="#0f2340" stroke-width="3"/><path d="M15 27a6 6 0 0 1 12 0" fill="#0f2340"/><path d="M8 30.5h26" stroke="#0f2340" stroke-width="2.4"/></svg></div><div><b id="cbTitle">مساعد أُفُق</b><small id="cbSub">متصل الآن</small></div><button type="button" id="cbX" aria-label="close">×</button></div>
+ <div class="cb-log" id="cbLog" aria-live="polite"></div>
+ <div class="cb-chips" id="cbChips"></div>
+ <form class="cb-in" id="cbForm"><input id="cbText" autocomplete="off" aria-label="message"><button type="submit" aria-label="send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#13203a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+ <div class="cb-note" id="cbNote"></div>
+</section>
 <dialog id="profile"></dialog>
 
 <script>
@@ -506,9 +546,104 @@ $('#profile').addEventListener('click',e=>{if(e.target.id==='profile')e.target.c
 const waRender=()=>{const t=T();$('#waPop').innerHTML=`<div class="top"><b>${t.waH}</b><button type="button" id="waX" aria-label="${t.back}">×</button></div><div class="msg">${t.waMsg}</div><div class="in"><a class="btn" style="width:100%;background:#25d366;color:#fff" href="https://wa.me/" target="_blank" rel="noopener">${t.waBtn}</a><small>${t.waNote}</small></div>`;$('#waX').onclick=()=>{$('#waPop').hidden=true}};
 $('#waBtn').onclick=()=>{const p=$('#waPop');if(p.hidden)waRender();p.hidden=!p.hidden};
 
+
+/* ---------- chatbot (rule-based, answers from site content) ---------- */
+const CBT={
+ar:{btn:'اسأل أُفُق',title:'مساعد أُفُق',sub:'متصل الآن · يرد فوراً',ph:'اكتب سؤالك هنا…',note:'مساعد تجريبي يجاوب من محتوى الموقع، ولا يُرسل أي بيانات.',
+hi:'أهلاً وسهلاً بك في أُفُق\nأنا المساعد الرقمي، أقدر أساعدك تعرف خدماتنا وبرامجنا، أو أسجّل طلب عرض سعر خلال دقيقة.',
+chips:['الخدمات الاستشارية','البرامج التدريبية','الدورات القادمة','اطلب عرض سعر','تواصل معنا'],
+cons:'نقدّم 6 خدمات استشارية:',train:'برامجنا التدريبية (حضوري وعن بُعد):',cal:'الدورات القادمة:',
+price:'التكلفة تعتمد على نطاق العمل: حجم الجهة، المدة، وعدد المتدربين.\nأقدر أسجّل طلبك الآن ويرجع لك مستشار بعرض واضح خلال يومي عمل.',
+contact:'تقدر تتواصل معنا عبر:',hours:'ساعات العمل: الأحد إلى الخميس، من 8 صباحاً إلى 4 عصراً.',
+about:'أُفُق شركة كويتية للاستشارات الإدارية والتدريب، نعمل مع جهات حكومية وشركات خاصة في الكويت والخليج.\nمنهجيتنا: التشخيص، التصميم، التنفيذ، ثم القياس.',
+proj:'من مشاريعنا:',human:'أكيد. تقدر تكلم أحد مستشارينا مباشرة على واتساب، أو أسجّل طلبك ونتصل فيك.',
+thanks:'العفو! أي خدمة ثانية؟',fallback:'ما فهمت سؤالك تماماً\nتقدر تختار من الخيارات تحت، أو تكلّمنا على واتساب.',
+more:'التفاصيل',all:'شوف الكل',
+lead1:'ممتاز! خلّنا نجهّز طلبك. وش اسمك الكريم؟',lead2:n=>`تشرفنا يا ${n}. وش الخدمة اللي تحتاجها؟`,leadSvc:['استشارات','تدريب','الاثنين'],
+lead3:'وأخيراً، رقم جوالك أو بريدك الإلكتروني عشان نتواصل معك.',leadBad:'يبدو الرقم أو البريد غير صحيح. اكتب رقم جوال (8 أرقام أو أكثر) أو بريد إلكتروني.',
+leadDone:(n,s,c)=>`تم تسجيل طلبك\n• الاسم: ${n}\n• الخدمة: ${s}\n• التواصل: ${c}\n\nيتواصل معك مستشار خلال يومي عمل.\n(نسخة تجريبية: لم يُرسل شيء. في الموقع الحقيقي يصل الطلب لبريد الشركة أو نظام CRM.)`,
+toForm:'تقدر تضيف ملف أو تفاصيل أكثر من صفحة الطلب',wa:'كلّمنا على واتساب',cancel:'إلغاء',cancelled:'تم الإلغاء. أي شي ثاني أقدر أساعدك فيه؟'},
+en:{btn:'Ask Ofuq',title:'Ofuq assistant',sub:'Online · replies instantly',ph:'Type your question…',note:'Demo assistant that answers from the site content and sends no data.',
+hi:'Welcome to Ofuq\nI’m the digital assistant. I can walk you through our services and programs, or take a quote request in under a minute.',
+chips:['Consulting services','Training programs','Upcoming sessions','Request a quote','Contact us'],
+cons:'We offer 6 consulting services:',train:'Our training programs (in person and online):',cal:'Upcoming sessions:',
+price:'Pricing depends on scope: the size of your organization, the duration and the number of trainees.\nI can log your request now and a consultant will send a clear proposal within two working days.',
+contact:'You can reach us through:',hours:'Working hours: Sunday to Thursday, 8 AM to 4 PM.',
+about:'Ofuq is a Kuwaiti management consulting and training firm working with government entities and private companies across Kuwait and the Gulf.\nOur approach: diagnose, design, deliver, measure.',
+proj:'Some of our projects:',human:'Of course. You can talk to a consultant directly on WhatsApp, or I can log your request and we’ll call you.',
+thanks:'You’re welcome! Anything else?',fallback:'I didn’t quite catch that\nPick one of the options below, or message us on WhatsApp.',
+more:'Details',all:'See all',
+lead1:'Great! Let’s prepare your request. What’s your name?',lead2:n=>`Nice to meet you, ${n}. Which service do you need?`,leadSvc:['Consulting','Training','Both'],
+lead3:'Last step: your mobile number or email so we can reach you.',leadBad:'That doesn’t look like a valid number or email. Please type a phone number (8+ digits) or an email.',
+leadDone:(n,s,c)=>`Your request is logged\n• Name: ${n}\n• Service: ${s}\n• Contact: ${c}\n\nA consultant will reach out within two working days.\n(Demo: nothing was sent. On a live site the request goes to the company inbox or CRM.)`,
+toForm:'Add a file or more details on the request page',wa:'Message us on WhatsApp',cancel:'Cancel',cancelled:'Cancelled. Anything else I can help with?'}};
+const CB=()=>CBT[lang];
+const norm=x=>' '+x.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}@.+\s]/gu,' ');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KW={
+lead:['عرض سعر','اطلب','طلب عرض','سجل','احجز','quote','proposal','book','register','sign up'],
+price:['سعر','اسعار','تكلفه','=كم','ميزانيه','price','cost','budget','fee','how much'],
+cal:['موعد','مواعيد','متي','قادم','تاريخ','جدول','upcoming','schedule','date','when','session'],
+cons:['استشار','خدمات','خدماتكم','consult','service','advis'],
+train:['تدريب','دوره','دورات','برنامج','برامج','ورشه','training','course','program','workshop'],
+contact:['تواصل','رقم','هاتف','جوال','عنوان','ايميل','بريد','واتس','وين','موقعكم','contact','phone','address','email','whatsapp','location','where','call'],
+hours:['دوام','ساعات','مفتوح','hours','open','working'],
+about:['من انتم','عن الشركه','من نحن','تعريف','about','who are','company'],
+proj:['مشاريع','اعمال','عملاء','خبره','project','client','portfolio','experience','work'],
+human:['موظف','شخص','بشري','مستشار','انسان','human','agent','person','representative'],
+thanks:['شكرا','مشكور','يعطيك','thank','thx'],
+hi:['مرحبا','السلام','هلا','اهلا','صباح','مساء','=hi','hello','=hey','good morning']};
+const has=(t,k)=>KW[k].some(w=>{const whole=w[0]==='=';w=norm(whole?w.slice(1):w).trim();return t.includes(whole?' '+w+' ':w)});
+const itemHit=t=>{let best=null,bs=0;[...CONS,...TRAIN].forEach(it=>{const words=norm(it.ar[0]+' '+it.en[0]).split(/\s+/).map(w=>w.replace(/^(وال|بال|ال)/,'')).filter(w=>w.length>3&&!has(' '+w+' ','cons')&&!has(' '+w+' ','train'));const sc=words.filter(w=>t.includes(w)).length;if(sc>bs){bs=sc;best=it}});return bs?best:null};
+let lead=null,cbStarted=false;
+const log=$('#cbLog'),chips=$('#cbChips');
+const scroll=()=>{log.scrollTop=log.scrollHeight};
+const add=(who,html)=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;log.appendChild(d);scroll();return d};
+const setChips=a=>{chips.innerHTML=a.map(c=>`<button type="button">${esc(c)}</button>`).join('');chips.hidden=!a.length};
+const bot=(html,ch)=>{const ty=add('bot','<span class="typing"><i></i><i></i><i></i></span>');ty.classList.add('ty');
+ const wait=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.min(900,300+html.length*3);
+ setTimeout(()=>{ty.classList.remove('ty');ty.innerHTML=html;scroll();setChips(ch||CB().chips)},wait)};
+const link=(h,txt)=>`<a class="go" href="#${h}">${esc(txt)} ←</a>`.replace('←',lang==='ar'?'←':'→');
+const listItems=(arr,extra)=>`<ul>${arr.map(it=>`<li><a href="#${it.id}" style="color:inherit">${esc(L(it)[0])}</a>${extra?` · ${esc(extra(it))}`:''}</li>`).join('')}</ul>`;
+const contactHtml=()=>{const c=CB();return `${c.contact}<ul><li>${lang==='ar'?'واتساب':'WhatsApp'}: <span dir="ltr">+965 0000 0000</span></li><li><span dir="ltr">info@ofuq.example</span></li><li>${esc(T().addr)}</li><li>${esc(T().hours)}</li></ul>`};
+const startLead=()=>{lead={step:1};bot(esc(CB().lead1),[CB().cancel])};
+const answer=raw=>{const c=CB(),t=norm(raw)+' ';
+ if(lead){
+  if(raw===c.cancel){lead=null;return bot(esc(c.cancelled))}
+  if(lead.step===1){lead.name=raw.trim().slice(0,40);lead.step=2;return bot(esc(c.lead2(lead.name)),[...c.leadSvc,c.cancel])}
+  if(lead.step===2){lead.svc=raw.trim().slice(0,40);lead.step=3;return bot(esc(c.lead3),[c.cancel])}
+  if(lead.step===3){const v=raw.trim();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.replace(/\D/g,'').length>=8;
+   if(!ok)return bot(esc(c.leadBad),[c.cancel]);
+   const done=c.leadDone(esc(lead.name),esc(lead.svc),esc(v));lead=null;return bot(done+'<br>'+link('quote',c.toForm))}
+ }
+ if(raw===c.chips[3]||has(t,'lead'))return startLead();
+ if(has(t,'price'))return bot(esc(c.price),[c.chips[3],c.chips[0],c.chips[1]]);
+ if(raw===c.chips[2]||has(t,'cal'))return bot(c.cal+`<ul>${CAL.map(([id,d])=>{const p=TRAIN.find(x=>x.id===id);return `<li><a href="#${id}" style="color:inherit">${esc(L(p)[0])}</a> · ${esc(fmtDate(d))} · ${esc(L(p.fmt))}</li>`}).join('')}</ul>`+link('training',c.all),[c.chips[3],c.chips[1]]);
+ const it=itemHit(t);
+ if(it){const isT=it.id[0]==='t';return bot(`<b>${esc(L(it)[0])}</b>\n${esc(L(it)[1])}${isT?`\n${esc(T().dur)}: ${esc(L(it.dur))} · ${esc(L(it.fmt))}`:''}<br>`+link(it.id,c.more),[c.chips[3],isT?c.chips[2]:c.chips[0]])}
+ if(raw===c.chips[0]||has(t,'cons'))return bot(c.cons+listItems(CONS)+link('consulting',c.all),[c.chips[3],c.chips[1]]);
+ if(raw===c.chips[1]||has(t,'train'))return bot(c.train+listItems(TRAIN,x=>L(x.dur))+link('training',c.all),[c.chips[2],c.chips[3]]);
+ if(raw===c.chips[4]||has(t,'contact'))return bot(contactHtml(),[c.wa,c.chips[3]]);
+ if(raw===c.wa||has(t,'human')){$('#waPop').hidden&&$('#waBtn').click();return bot(esc(c.human),[c.chips[3]])}
+ if(has(t,'hours'))return bot(esc(c.hours));
+ if(has(t,'proj'))return bot(c.proj+`<ul>${PROJ.slice(0,4).map(p=>`<li><a href="#${p.id}" style="color:inherit">${esc(L(p)[0])}</a> · ${esc(L(SECT[p.s]))}</li>`).join('')}</ul>`+link('projects',c.all));
+ if(has(t,'about'))return bot(esc(c.about)+'<br>'+link('about',T().nav[1]));
+ if(has(t,'thanks'))return bot(esc(c.thanks));
+ if(has(t,'hi'))return bot(esc(c.hi));
+ bot(esc(c.fallback),[c.wa,...c.chips.slice(0,3)])};
+const send=v=>{v=v.trim();if(!v)return;add('me',esc(v));setChips([]);answer(v)};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
+$('#cbForm').addEventListener('submit',e=>{e.preventDefault();const i=$('#cbText');send(i.value);i.value=''});
+const cbOpen=o=>{$('#cb').hidden=!o;$('#cbBtn').setAttribute('aria-expanded',o);if(o){if(!cbStarted){cbStarted=true;bot(esc(CB().hi))}$('#cbText').focus({preventScroll:true})}};
+$('#cbBtn').onclick=()=>cbOpen($('#cb').hidden);
+$('#cbX').onclick=()=>{cbOpen(false);$('#cbBtn').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cb').hidden)cbOpen(false)});
+log.addEventListener('click',e=>{if(e.target.closest('a.go,a[href^="#"]')&&innerWidth<600)cbOpen(false)});
+const chatI18n=()=>{const c=CB();$('#cbBtnTxt').textContent=c.btn;$('#cbBtn').setAttribute('aria-label',c.btn);$('#cbTitle').textContent=c.title;$('#cbSub').textContent=c.sub;$('#cbText').placeholder=c.ph;$('#cbNote').textContent=c.note;$('#cbX').setAttribute('aria-label',T().back);
+ log.innerHTML='';lead=null;setChips([]);cbStarted=false;if(!$('#cb').hidden){cbStarted=true;bot(esc(c.hi))}};
 const applyLang=()=>{const t=T();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 $('#brandName').textContent=t.brand;$('#brandSub').textContent=t.sub;$('#langBtn').textContent=lang==='ar'?'EN':'ع';$('#langBtn').setAttribute('aria-label',t.other);
-$('#hdrQuote').textContent=t.quote;$('#foot').innerHTML=footHtml();if(!$('#waPop').hidden)waRender();route()};
+$('#hdrQuote').textContent=t.quote;$('#foot').innerHTML=footHtml();if(!$('#waPop').hidden)waRender();chatI18n();route()};
 
 $('#langBtn').onclick=()=>{if(document.getElementById('qform'))saved=formState();lang=lang==='ar'?'en':'ar';try{localStorage.setItem('ofuq-lang',lang)}catch(e){}applyLang()};
 $('#menuBtn').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',n.classList.contains('open'))};
