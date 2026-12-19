@@ -1,0 +1,11 @@
+name = "ofuq-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# The only site allowed to call this worker (comma-separated for more than one)
+ALLOWED_ORIGINS = "https://seyofi.github.io"
+
+# Set the key as a secret, never here:
+#   npx wrangler secret put ANTHROPIC_API_KEY

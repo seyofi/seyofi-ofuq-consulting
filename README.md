@@ -14,7 +14,7 @@ A bilingual (Arabic / English) corporate website concept designed and built by [
 - Project filter by sector and an upcoming-sessions table
 - Quote request form with file upload (PDF, Word or image up to 10 MB) and validation
 - Fixed WhatsApp button and a company-profile panel
-- Chat assistant in Arabic and English: answers from the site content (services, programs, upcoming sessions, contact), takes a quote request step by step (name, service, phone or email) and hands off to WhatsApp. Rule-based demo with no server; a live version can connect to an AI model and the company CRM
+- Chat assistant in Arabic and English: answers from the site content (services, programs, upcoming sessions, contact), takes a quote request step by step (name, service, phone or email) and hands off to WhatsApp. Works without a server; set `data-ai-endpoint` on `<body>` to the worker in [`ai-worker/`](ai-worker/) and free-text questions are answered by Claude from the company information, with the rule-based answers as fallback
 - Navy and sandy gold palette, IBM Plex Sans Arabic + Inter, light scroll reveals that respect reduced-motion settings
 - Cinematic photography with a light Kuwaiti touch (waterfront and Kuwait Towers at sunrise, a dhow, Sadu and mashrabiya details) and a Sadu pattern band between sections
 

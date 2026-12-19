@@ -240,7 +240,7 @@ html[dir=rtl] .cb-in button svg{transform:scaleX(-1)}
 [hidden]{display:none!important}
 </style>
 </head>
-<body>
+<body data-ai-endpoint="">
 <header>
  <div class="wrap bar">
   <a class="logo" href="#home" aria-label="Ofuq">
@@ -595,7 +595,16 @@ thanks:['شكرا','مشكور','يعطيك','thank','thx'],
 hi:['مرحبا','السلام','هلا','اهلا','صباح','مساء','=hi','hello','=hey','good morning']};
 const has=(t,k)=>KW[k].some(w=>{const whole=w[0]==='=';w=norm(whole?w.slice(1):w).trim();return t.includes(whole?' '+w+' ':w)});
 const itemHit=t=>{let best=null,bs=0;[...CONS,...TRAIN].forEach(it=>{const words=norm(it.ar[0]+' '+it.en[0]).split(/\s+/).map(w=>w.replace(/^(وال|بال|ال)/,'')).filter(w=>w.length>3&&!has(' '+w+' ','cons')&&!has(' '+w+' ','train'));const sc=words.filter(w=>t.includes(w)).length;if(sc>bs){bs=sc;best=it}});return bs?best:null};
-let lead=null,cbStarted=false;
+let lead=null,cbStarted=false,hist=[];
+const AI=(document.body.dataset.aiEndpoint||'').trim();
+const askAI=async raw=>{hist.push({role:'user',content:raw.slice(0,1000)});hist=hist.slice(-11);while(hist.length&&hist[0].role!=='user')hist.shift();
+ const ty=add('bot','<span class="typing"><i></i><i></i><i></i></span>');
+ try{const r=await fetch(AI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist})});
+  if(!r.ok)throw 0;const d=await r.json();ty.remove();
+  if(d.reply){hist.push({role:'assistant',content:d.reply});bot(esc(d.reply),d.action==='lead'?[CB().chips[3]]:d.action==='whatsapp'?[CB().wa]:CB().chips)}
+  if(d.action==='lead'&&!d.reply)startLead();
+  if(d.action==='whatsapp'){$('#waPop').hidden&&$('#waBtn').click();if(!d.reply)bot(esc(CB().human),[CB().chips[3]])}
+ }catch(e){ty.remove();hist.pop();bot(esc(CB().fallback),[CB().wa,...CB().chips.slice(0,3)])}};
 const log=$('#cbLog'),chips=$('#cbChips');
 const scroll=()=>{log.scrollTop=log.scrollHeight};
 const add=(who,html)=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;log.appendChild(d);scroll();return d};
@@ -630,6 +639,7 @@ const answer=raw=>{const c=CB(),t=norm(raw)+' ';
  if(has(t,'about'))return bot(esc(c.about)+'<br>'+link('about',T().nav[1]));
  if(has(t,'thanks'))return bot(esc(c.thanks));
  if(has(t,'hi'))return bot(esc(c.hi));
+ if(AI)return askAI(raw);
  bot(esc(c.fallback),[c.wa,...c.chips.slice(0,3)])};
 const send=v=>{v=v.trim();if(!v)return;add('me',esc(v));setChips([]);answer(v)};
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
@@ -640,7 +650,7 @@ $('#cbX').onclick=()=>{cbOpen(false);$('#cbBtn').focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cb').hidden)cbOpen(false)});
 log.addEventListener('click',e=>{if(e.target.closest('a.go,a[href^="#"]')&&innerWidth<600)cbOpen(false)});
 const chatI18n=()=>{const c=CB();$('#cbBtnTxt').textContent=c.btn;$('#cbBtn').setAttribute('aria-label',c.btn);$('#cbTitle').textContent=c.title;$('#cbSub').textContent=c.sub;$('#cbText').placeholder=c.ph;$('#cbNote').textContent=c.note;$('#cbX').setAttribute('aria-label',T().back);
- log.innerHTML='';lead=null;setChips([]);cbStarted=false;if(!$('#cb').hidden){cbStarted=true;bot(esc(c.hi))}};
+ log.innerHTML='';lead=null;hist=[];setChips([]);cbStarted=false;if(!$('#cb').hidden){cbStarted=true;bot(esc(c.hi))}};
 const applyLang=()=>{const t=T();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 $('#brandName').textContent=t.brand;$('#brandSub').textContent=t.sub;$('#langBtn').textContent=lang==='ar'?'EN':'ع';$('#langBtn').setAttribute('aria-label',t.other);
 $('#hdrQuote').textContent=t.quote;$('#foot').innerHTML=footHtml();if(!$('#waPop').hidden)waRender();chatI18n();route()};
