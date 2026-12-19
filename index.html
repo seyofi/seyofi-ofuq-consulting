@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أُفُق للاستشارات والتدريب | Ofuq Advisory & Training</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A bilingual Arabic and English corporate website demo for a fictional consulting and training company called Ofuq. Visitors browse consulting services, training programs, projects, clients, news and send a quote request with a file attachment. Navy and sandy gold design with a sunrise horizon illustration, right-to-left and left-to-right layouts, WhatsApp button and company profile. A portfolio concept for a WordPress corporate theme.">
+<meta name="claude:search" content="A bilingual Arabic and English corporate website demo for a fictional consulting and training company called Ofuq. Visitors browse consulting services, training programs, projects, clients, news and send a quote request with a file attachment. Navy and sandy gold design with cinematic Kuwait waterfront photography, a Sadu pattern band, right-to-left and left-to-right layouts, WhatsApp button and company profile. A portfolio concept for a WordPress corporate theme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,16 +48,23 @@ nav.main a:hover{opacity:1;background:#ffffff12}nav.main a.on{opacity:1;color:va
 nav.main.open{display:flex}nav.main a{padding:13px 10px;font-size:17px}.menu{display:block}.tools{margin-inline-start:auto}.tools .quote-btn{display:none}}
 
 /* hero */
-.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;padding-block:56px 0}
-.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#d7deea;max-width:34em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 40px}
+.hero{background:var(--navy2) url(img/hero.webp) center 62%/cover no-repeat;color:#fff;position:relative;overflow:hidden;min-height:min(88vh,780px);display:flex}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,48,.9) 0%,rgba(10,24,48,.62) 34%,rgba(10,24,48,.12) 62%,rgba(10,24,48,.45) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;text-align:center;padding-block:clamp(48px,8vh,88px) 40px}
+.hero h1{max-width:15em;margin-inline:auto;text-shadow:0 2px 24px rgba(10,24,48,.5)}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#e3e8f0;max-width:36em;margin-inline:auto;text-shadow:0 1px 14px rgba(10,24,48,.6)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;justify-content:center}
+.hero .btn.ghost{background:rgba(10,24,48,.35);backdrop-filter:blur(4px)}
 .kicker{color:var(--gold);font-weight:600;font-size:15px;margin-bottom:14px;display:block}
-.art{align-self:end}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero .acts{margin-bottom:8px}}
+.sadu{height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Crect width='28' height='16' fill='%230f2340'/%3E%3Cpath d='M0 0h28L21 4 14 0 7 4z' fill='%23c9a35c'/%3E%3Cpath d='M0 16h28l-7-4-7 4-7-4z' fill='%23c9a35c'/%3E%3Cpath d='M14 4l4 4-4 4-4-4z' fill='%23efe6d4'/%3E%3Cpath d='M14 6.5 15.5 8 14 9.5 12.5 8z' fill='%230f2340'/%3E%3Ccircle cx='0' cy='8' r='1.6' fill='%23c9a35c'/%3E%3Ccircle cx='28' cy='8' r='1.6' fill='%23c9a35c'/%3E%3C/svg%3E") repeat-x center/auto 16px}
+.photo{border-radius:var(--r);overflow:hidden;margin:0 0 22px;aspect-ratio:16/10}
+.photo img,.proj .cover img,.news .thumb img{width:100%;height:100%;object-fit:cover}
+.news{padding:0;overflow:hidden}.news .thumb{height:170px;overflow:hidden}.news .inner{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 
 .split{display:grid;grid-template-columns:1fr 1fr;background:var(--navy2);color:#fff}
-.split>div{padding:clamp(28px,4vw,52px) clamp(18px,4vw,48px);position:relative}
+.split>div{padding:clamp(40px,5vw,72px) clamp(18px,4vw,52px);position:relative;background:var(--navy2) center/cover no-repeat;isolation:isolate}
+.split>div::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,48,.8),rgba(10,24,48,.92));z-index:-1}
+.split>.pc{background-image:url(img/consulting.webp)}.split>.pt{background-image:url(img/training.webp)}
 .split>div+div{border-inline-start:1px solid #ffffff1a}
 .split h2{font-size:clamp(24px,2.6vw,32px)}
 .split p{color:#c8d1e0}
@@ -93,8 +100,10 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px #0f234066}
 .ico svg{width:26px;height:26px}
 
 .proj{padding:0;overflow:hidden}
-.proj .cover{height:170px;background:var(--navy);position:relative}
-.proj .cover svg{width:100%;height:100%}
+.proj .cover{height:180px;background:var(--navy);position:relative;overflow:hidden}
+.proj .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,24,48,.45))}
+a.card:hover .cover img,a.card:hover .thumb img{transform:scale(1.04)}
+.cover img,.thumb img{transition:transform .6s ease}
 .proj .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .proj .sector{font-size:13px;color:var(--gold2);font-weight:600;margin-bottom:6px}
 
@@ -111,7 +120,10 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px #0f234066}
 .cta p{color:#c8d1e0;margin:0}
 
 /* inner pages */
-.ph{background:var(--navy);color:#fff;padding:52px 0 46px;position:relative;overflow:hidden}
+.ph{background:var(--navy) center/cover no-repeat;color:#fff;padding:72px 0 64px;position:relative;overflow:hidden;isolation:isolate}
+.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,48,.94),rgba(10,24,48,.78));z-index:-1}
+html[dir=rtl] .ph::before{background:linear-gradient(270deg,rgba(10,24,48,.94),rgba(10,24,48,.78))}
+.ph::after{content:"";position:absolute;inset-inline:0;bottom:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Crect width='28' height='16' fill='%230f2340'/%3E%3Cpath d='M0 0h28L21 4 14 0 7 4z' fill='%23c9a35c'/%3E%3Cpath d='M0 16h28l-7-4-7 4-7-4z' fill='%23c9a35c'/%3E%3Cpath d='M14 4l4 4-4 4-4-4z' fill='%23efe6d4'/%3E%3Cpath d='M14 6.5 15.5 8 14 9.5 12.5 8z' fill='%230f2340'/%3E%3Ccircle cx='0' cy='8' r='1.6' fill='%23c9a35c'/%3E%3Ccircle cx='28' cy='8' r='1.6' fill='%23c9a35c'/%3E%3C/svg%3E") repeat-x center/auto 16px}
 .ph p{color:#c8d1e0;max-width:44em;font-size:18px;margin:0}
 .ph .crumb{font-size:14px;color:var(--gold);margin-bottom:10px;display:block;text-decoration:none}
 .ph svg.deco{position:absolute;inset-inline-end:-40px;bottom:-60px;width:360px;opacity:.5;pointer-events:none}
@@ -165,7 +177,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .ok{grid-column:1/-1;background:var(--sand);border-radius:12px;padding:22px;border-inline-start:4px solid var(--gold)}
 @media(max-width:640px){form{grid-template-columns:1fr}}
 
-footer{background:var(--navy2);color:#c8d1e0;padding:56px 0 26px;font-size:15px}
+footer{background:var(--navy2);color:#c8d1e0;padding:72px 0 26px;font-size:15px;position:relative}
+footer::before{content:"";position:absolute;inset-inline:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Crect width='28' height='16' fill='%230f2340'/%3E%3Cpath d='M0 0h28L21 4 14 0 7 4z' fill='%23c9a35c'/%3E%3Cpath d='M0 16h28l-7-4-7 4-7-4z' fill='%23c9a35c'/%3E%3Cpath d='M14 4l4 4-4 4-4-4z' fill='%23efe6d4'/%3E%3Cpath d='M14 6.5 15.5 8 14 9.5 12.5 8z' fill='%230f2340'/%3E%3Ccircle cx='0' cy='8' r='1.6' fill='%23c9a35c'/%3E%3Ccircle cx='28' cy='8' r='1.6' fill='%23c9a35c'/%3E%3C/svg%3E") repeat-x center/auto 16px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
 footer h4{color:#fff;margin:0 0 12px;font-size:16px}
 footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--gold)}
@@ -191,7 +204,7 @@ dialog::backdrop{background:#0a1830b3}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}a.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}a.card,.cover img,.thumb img{transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -314,6 +327,10 @@ footAbout:'Management consulting and corporate training for organizations in Kuw
 demo:'Portfolio demo site. Ofuq is a fictional company and all content is illustrative.',by:'Design & development: Hussam Seyofi',other:'العربية'}};
 
 const ROUTES=['home','about','consulting','training','projects','clients','news','quote'];
+const PH={about:'about',consulting:'consulting',training:'training',projects:'dashboard',clients:'hero',news:'hall',quote:'about'};
+const PIMG=['dashboard','about','hall','consulting','training','hero'];
+const NIMG={n1:'training',n2:'hall',n3:'dashboard',n4:'consulting'};
+const IMG=(n,alt='')=>`<img src="img/${n}.webp" alt="${alt}" loading="lazy" decoding="async">`;
 
 const CONS=[
 {id:'c1',i:'compass',ar:['الاستراتيجية والتخطيط','بناء خطط استراتيجية واقعية قابلة للقياس، من الرؤية حتى المبادرات.'],en:['Strategy & planning','Realistic, measurable strategic plans from vision to initiatives.'],
@@ -371,65 +388,40 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString(lang==='ar'?'ar-KW':'en-GB',{day:'numeric',month:'long',year:'numeric'});
 
-const heroArt=()=>`<svg class="art" viewBox="0 0 640 470" role="img" aria-label="${lang==='ar'?'شمس تشرق فوق أفق مدينة':'A sun rising over a city horizon'}">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2340"/><stop offset="1" stop-color="#1d3a64"/></linearGradient>
-<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1f3a"/><stop offset="1" stop-color="#0a1830"/></linearGradient></defs>
-<rect width="640" height="470" fill="url(#sky)"/>
-${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${60+i*58}" cy="60" r="1.6" fill="#ffffff30"/><circle cx="${88+i*58}" cy="112" r="1.2" fill="#ffffff20"/>`).join('')}
-<circle cx="320" cy="330" r="210" fill="none" stroke="#c9a35c" stroke-opacity=".14" stroke-width="2"/>
-<circle cx="320" cy="330" r="165" fill="none" stroke="#c9a35c" stroke-opacity=".24" stroke-width="2"/>
-<circle cx="320" cy="330" r="122" fill="#c9a35c" fill-opacity=".18"/>
-<circle cx="320" cy="330" r="86" fill="#c9a35c"/>
-<g fill="#132c50">
-<rect x="20" y="236" width="46" height="94"/><rect x="72" y="200" width="38" height="130"/><rect x="116" y="252" width="54" height="78"/><rect x="176" y="176" width="30" height="154"/><path d="M176 176l15-24 15 24z"/>
-<rect x="432" y="190" width="40" height="140"/><rect x="478" y="230" width="56" height="100"/><rect x="540" y="160" width="34" height="170"/><path d="M540 160l17-30 17 30z"/><rect x="580" y="246" width="60" height="84"/>
-</g>
-<g fill="#c9a35c" fill-opacity=".75">${[[80,214],[94,214],[80,234],[94,262],[182,196],[182,224],[194,252],[440,206],[456,206],[440,238],[456,270],[548,182],[562,214],[548,246],[488,246],[510,270],[30,252],[130,268],[592,262]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="9"/>`).join('')}</g>
-<rect y="330" width="640" height="140" fill="url(#sea)"/>
-<path d="M0 330H640" stroke="#c9a35c" stroke-width="2.5"/>
-${[[352,150],[368,118],[386,90],[404,62],[422,40],[440,24]].map(([y,w],i)=>`<rect x="${320-w/2}" y="${y}" width="${w}" height="${i<2?4:3}" rx="2" fill="#c9a35c" fill-opacity="${.8-i*.12}"/>`).join('')}
-${[[70,360,60],[520,374,70],[150,400,40],[470,420,50],[230,440,34]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="2" rx="1" fill="#ffffff22"/>`).join('')}
-</svg>`;
-
-const cover=(p,k)=>{const h=[40,70,55,90,62,48];return `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="170" fill="#0f2340"/>
-<circle cx="${80+k*48}" cy="122" r="${36+k*4}" fill="#c9a35c" fill-opacity="${.85-k*.08}"/>
-${h.map((v,i)=>`<rect x="${170+i*36}" y="${122-v-((i+k)%3)*10}" width="26" height="${v+((i+k)%3)*10}" fill="${i%2?'#1d3a64':'#163056'}"/>`).join('')}
-<rect y="122" width="400" height="48" fill="#0a1830"/><path d="M0 122H400" stroke="#c9a35c" stroke-width="2"/></svg>`};
-
 const deco=`<svg class="deco" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="190" r="140" fill="none" stroke="#c9a35c" stroke-opacity=".35" stroke-width="2"/><circle cx="150" cy="190" r="95" fill="none" stroke="#c9a35c" stroke-opacity=".5" stroke-width="2"/><circle cx="150" cy="190" r="52" fill="#c9a35c" fill-opacity=".55"/></svg>`;
 
-const pageHead=(title,intro,crumb)=>`<section class="ph">${deco}<div class="wrap">${crumb?`<a class="crumb" href="#${crumb[0]}">${crumb[1]}</a>`:''}<h1>${title}</h1>${intro?`<p>${intro}</p>`:''}</div></section>`;
+const pageHead=(title,intro,crumb,img)=>`<section class="ph"${img?` style="background-image:url(img/${img}.webp)"`:''}>${deco}<div class="wrap">${crumb?`<a class="crumb" href="#${crumb[0]}">${crumb[1]}</a>`:''}<h1>${title}</h1>${intro?`<p>${intro}</p>`:''}</div></section>`;
 
 const consCard=c=>`<a class="card rv" href="#${c.id}">${ic(c.i)}<h3>${L(c)[0]}</h3><p>${L(c)[1]}</p><span class="more">${T().details}</span></a>`;
 const trainCard=c=>`<a class="card rv" href="#${c.id}">${ic(c.i)}<h3>${L(c)[0]}</h3><p>${L(c)[1]}</p><div class="meta"><span class="chip">${L(c.dur)}</span><span class="chip">${L(c.fmt)}</span></div></a>`;
-const projCard=(p,k)=>`<a class="card proj rv" href="#${p.id}" data-s="${p.s}"><div class="cover">${cover(p,k%6)}</div><div class="body"><div class="sector">${L(SECT[p.s])} · ${p.y}</div><h3>${L(p)[0]}</h3><p>${L(p)[2]}</p></div></a>`;
-const newsCard=n=>`<a class="card news rv" href="#${n.id}"><div class="date"><em>${L(n.cat)}</em><span>${fmtDate(n.dt)}</span></div><h3>${L(n)[0]}</h3><p>${L(n)[1]}</p><span class="more">${T().read}</span></a>`;
+const projCard=(p,k)=>`<a class="card proj rv" href="#${p.id}" data-s="${p.s}"><div class="cover">${IMG(PIMG[PROJ.indexOf(p)%6])}</div><div class="body"><div class="sector">${L(SECT[p.s])} · ${p.y}</div><h3>${L(p)[0]}</h3><p>${L(p)[2]}</p></div></a>`;
+const newsCard=n=>`<a class="card news rv" href="#${n.id}"><div class="thumb">${IMG(NIMG[n.id])}</div><div class="inner"><div class="date"><em>${L(n.cat)}</em><span>${fmtDate(n.dt)}</span></div><h3>${L(n)[0]}</h3><p>${L(n)[1]}</p><span class="more" style="margin-top:auto">${T().read}</span></div></a>`;
 const wm=(c,k)=>`<div class="wm c${k%4} rv"><i></i><span>${L(c)}</span></div>`;
 const cta=()=>`<section class="cta"><div class="wrap"><div><h2>${T().ctaH}</h2><p>${T().ctaP}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">${T().quote}</a><button class="btn ghost" type="button" data-profile>${T().profile}</button></div></div></section>`;
 
 const V={
-home(){const t=T();return `<section class="hero"><div class="wrap"><div><span class="kicker">${t.kicker}</span><h1>${t.h1}</h1><p class="lead">${t.lead}</p>
-<div class="acts"><a class="btn" href="#quote">${t.quote}</a><button class="btn ghost" type="button" data-profile>${t.profile}</button></div></div>${heroArt()}</div></section>
-<section class="split"><div class="rv"><span class="tag">${t.cTag}</span><h2>${t.cH}</h2><p>${t.cP}</p><ul>${CONS.slice(0,3).map(c=>`<li>${L(c)[0]}</li>`).join('')}</ul><a class="btn" href="#consulting">${t.allC}</a></div>
-<div class="rv"><span class="tag">${t.tTag}</span><h2>${t.tH}</h2><p>${t.tP}</p><ul>${TRAIN.slice(0,3).map(c=>`<li>${L(c)[0]}</li>`).join('')}</ul><a class="btn ghost" href="#training">${t.allT}</a></div></section>
+home(){const t=T();return `<section class="hero" role="img" aria-label="${lang==='ar'?'شروق الشمس على واجهة مدينة الكويت البحرية مع أبراج الكويت وقارب بوم':'Sunrise over the Kuwait City waterfront with the Kuwait Towers and a dhow'}"><div class="wrap"><span class="kicker">${t.kicker}</span><h1>${t.h1}</h1><p class="lead">${t.lead}</p>
+<div class="acts"><a class="btn" href="#quote">${t.quote}</a><button class="btn ghost" type="button" data-profile>${t.profile}</button></div></div></section><div class="sadu" aria-hidden="true"></div>
+<section class="split"><div class="rv pc"><span class="tag">${t.cTag}</span><h2>${t.cH}</h2><p>${t.cP}</p><ul>${CONS.slice(0,3).map(c=>`<li>${L(c)[0]}</li>`).join('')}</ul><a class="btn" href="#consulting">${t.allC}</a></div>
+<div class="rv pt"><span class="tag">${t.tTag}</span><h2>${t.tH}</h2><p>${t.tP}</p><ul>${TRAIN.slice(0,3).map(c=>`<li>${L(c)[0]}</li>`).join('')}</ul><a class="btn ghost" href="#training">${t.allT}</a></div></section>
 <section class="stats"><div class="wrap">${t.stats.map(([n,l])=>`<div class="stat rv"><b>${n}</b><span>${l}</span></div>`).join('')}</div><div class="wrap"><p class="note" style="margin:0 0 18px">${t.statsNote}</p></div></section>
 <section class="band"><div class="wrap"><div class="head"><div><h2>${t.projH}</h2><p>${t.projP}</p></div><a class="more" href="#projects">${t.more}</a></div><div class="grid">${PROJ.slice(0,3).map(projCard).join('')}</div></div></section>
 <section class="band alt"><div class="wrap"><div class="head"><div><h2>${t.partH}</h2><p>${t.partP}</p></div><a class="more" href="#clients">${t.more}</a></div><div class="logos">${CLIENTS.slice(0,6).map(wm).join('')}</div><p class="note">${t.namesNote}</p></div></section>
 <section class="band"><div class="wrap"><div class="head"><div><h2>${t.newsH}</h2><p>${t.newsP}</p></div><a class="more" href="#news">${t.more}</a></div><div class="grid">${NEWS.slice(0,3).map(newsCard).join('')}</div></div></section>${cta()}`},
-about(){const t=T();return pageHead(t.aboutH,t.aboutP)+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.story}</h2>${t.storyT.map(p=>`<p>${p}</p>`).join('')}</div>
-<div class="panel rv"><h3>${t.mission}</h3><p>${t.missionT}</p><h3>${t.vision}</h3><p style="margin:0">${t.visionT}</p></div></div></section>
+about(){const t=T();return pageHead(t.aboutH,t.aboutP,0,PH.about)+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.story}</h2>${t.storyT.map(p=>`<p>${p}</p>`).join('')}</div>
+<div class="rv"><div class="photo">${IMG('about',lang==='ar'?'مدخل مكتب أُفُق بلوحة بنقشة السدو':'Ofuq office entrance with a Sadu pattern artwork')}</div><div class="panel"><h3>${t.mission}</h3><p>${t.missionT}</p><h3>${t.vision}</h3><p style="margin:0">${t.visionT}</p></div></div></div></section>
 <section class="band alt"><div class="wrap"><h2>${t.approach}</h2><div class="steps">${t.steps.map(([b,s],i)=>`<div class="rv ${i===0?'lit':''}"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>
 <section class="band"><div class="wrap"><h2>${t.values}</h2><div class="vals">${t.vals.map(([b,s])=>`<div class="rv"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>
 <section class="band alt"><div class="wrap"><h2>${t.team}</h2><div class="team">${[['ف ع','Faisal Al-Omar','فيصل العمر','الشريك الإداري','Managing Partner'],['ن ص','Noura Al-Sabah','نورة الصباح','مديرة الاستشارات','Head of Consulting'],['ي ح','Yousef Al-Hamad','يوسف الحمد','مدير التدريب','Head of Training'],['ر م','Reem Al-Mutairi','ريم المطيري','مديرة العمليات','Operations Director']].map(([a,en,ar,rar,ren])=>`<div class="person rv"><div class="av">${lang==='ar'?a:en.split(' ').map(w=>w[0]).join('').replace('-','').slice(0,2)}</div><b>${lang==='ar'?ar:en}</b><span>${lang==='ar'?rar:ren}</span></div>`).join('')}</div><p class="note">${t.teamNote}</p></div></section>`+cta()},
-consulting(){const t=T();return pageHead(t.nav[2],t.cIntro)+`<section class="band"><div class="wrap"><div class="grid">${CONS.map(consCard).join('')}</div></div></section>
+consulting(){const t=T();return pageHead(t.nav[2],t.cIntro,0,PH.consulting)+`<section class="band"><div class="wrap"><div class="grid">${CONS.map(consCard).join('')}</div></div></section>
 <section class="band alt"><div class="wrap"><h2>${t.approach}</h2><div class="steps">${t.steps.map(([b,s],i)=>`<div class="rv lit"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section>`+cta()},
-training(){const t=T();return pageHead(t.nav[3],t.tIntro)+`<section class="band"><div class="wrap"><div class="grid">${TRAIN.map(trainCard).join('')}</div></div></section>
+training(){const t=T();return pageHead(t.nav[3],t.tIntro,0,PH.training)+`<section class="band"><div class="wrap"><div class="grid">${TRAIN.map(trainCard).join('')}</div></div></section>
 <section class="band alt"><div class="wrap"><h2>${t.cal}</h2><table class="stack"><thead><tr>${t.calCols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CAL.map(([id,d])=>{const p=TRAIN.find(x=>x.id===id);return `<tr><td><a href="#${id}" style="font-weight:600">${L(p)[0]}</a></td><td>${fmtDate(d)}</td><td>${L(p.dur)}</td><td>${L(p.fmt)}</td></tr>`}).join('')}</tbody></table></div></section>`+cta()},
-projects(){const t=T();return pageHead(t.nav[4],t.projIntro)+`<section class="band"><div class="wrap"><div class="filters" role="group">${[['all',t.all],...Object.entries(SECT).map(([k,v])=>[k,L(v)])].map(([k,v],i)=>`<button type="button" data-f="${k}" class="${i?'':'on'}" aria-pressed="${!i}">${v}</button>`).join('')}</div><div class="grid" id="pgrid">${PROJ.map(projCard).join('')}</div></div></section>`+cta()},
-clients(){const t=T();return pageHead(t.nav[5],t.clientsIntro)+`<section class="band"><div class="wrap"><h2>${t.clientsH}</h2><div class="logos">${CLIENTS.map(wm).join('')}</div></div></section>
+projects(){const t=T();return pageHead(t.nav[4],t.projIntro,0,PH.projects)+`<section class="band"><div class="wrap"><div class="filters" role="group">${[['all',t.all],...Object.entries(SECT).map(([k,v])=>[k,L(v)])].map(([k,v],i)=>`<button type="button" data-f="${k}" class="${i?'':'on'}" aria-pressed="${!i}">${v}</button>`).join('')}</div><div class="grid" id="pgrid">${PROJ.map(projCard).join('')}</div></div></section>`+cta()},
+clients(){const t=T();return pageHead(t.nav[5],t.clientsIntro,0,PH.clients)+`<section class="band"><div class="wrap"><h2>${t.clientsH}</h2><div class="logos">${CLIENTS.map(wm).join('')}</div></div></section>
 <section class="band alt"><div class="wrap"><h2>${t.partnersH}</h2><div class="logos">${PARTNERS.map((c,k)=>wm(c,k+1)).join('')}</div><p class="note">${t.namesNote}</p></div></section>`+cta()},
-news(){const t=T();return pageHead(t.nav[6],t.newsIntro)+`<section class="band"><div class="wrap"><div class="grid">${NEWS.map(newsCard).join('')}</div></div></section>`},
-quote(){const t=T(),f=t.f;const rq=`<i aria-label="${f.req}">*</i>`;return pageHead(t.nav[7],t.qIntro)+`<section class="band"><div class="wrap two">
+news(){const t=T();return pageHead(t.nav[6],t.newsIntro,0,PH.news)+`<section class="band"><div class="wrap"><div class="grid">${NEWS.map(newsCard).join('')}</div></div></section>`},
+quote(){const t=T(),f=t.f;const rq=`<i aria-label="${f.req}">*</i>`;return pageHead(t.nav[7],t.qIntro,0,PH.quote)+`<section class="band"><div class="wrap two">
 <form id="qform" novalidate>
 <div class="f"><label for="q-name">${f.name} ${rq}</label><input id="q-name" name="name" autocomplete="name" required></div>
 <div class="f"><label for="q-company">${f.company}</label><input id="q-company" name="company" autocomplete="organization"></div>
@@ -446,13 +438,13 @@ quote(){const t=T(),f=t.f;const rq=`<i aria-label="${f.req}">*</i>`;return pageH
 <button class="btn ghost" type="button" data-profile style="margin-top:20px;width:100%">${t.profile}</button></aside></div></section>`}};
 
 const detail=id=>{const t=T();let c=CONS.find(x=>x.id===id);
-if(c)return pageHead(L(c)[0],L(c)[1],['consulting',t.nav[2]])+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.deliver}</h2><ul class="ticks">${L(c.d).map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#consulting">${t.back}</a></div><div class="panel rv"><h3>${t.outcome}</h3><p>${L(c.o)}</p><a class="btn" href="#quote">${t.quote}</a></div></div></section>`;
+if(c)return pageHead(L(c)[0],L(c)[1],['consulting',t.nav[2]],'consulting')+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.deliver}</h2><ul class="ticks">${L(c.d).map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#consulting">${t.back}</a></div><div class="panel rv"><h3>${t.outcome}</h3><p>${L(c.o)}</p><a class="btn" href="#quote">${t.quote}</a></div></div></section>`;
 c=TRAIN.find(x=>x.id===id);
-if(c)return pageHead(L(c)[0],L(c)[1],['training',t.nav[3]])+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.deliver}</h2><ul class="ticks">${L(c.d).map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#training">${t.back}</a></div><div class="panel rv"><dl class="kv"><div><dt>${t.dur}</dt><dd>${L(c.dur)}</dd></div><div><dt>${t.fmt}</dt><dd>${L(c.fmt)}</dd></div><div><dt>${t.lng}</dt><dd>${lang==='ar'?'العربية / الإنجليزية':'Arabic / English'}</dd></div><div><dt>${t.aud}</dt><dd>${L(c.aud)}</dd></div></dl><a class="btn" href="#quote" style="margin-top:20px">${t.quote}</a></div></div></section>`;
+if(c)return pageHead(L(c)[0],L(c)[1],['training',t.nav[3]],'training')+`<section class="band"><div class="wrap two"><div class="rv"><h2>${t.deliver}</h2><ul class="ticks">${L(c.d).map(x=>`<li>${x}</li>`).join('')}</ul><a class="back" href="#training">${t.back}</a></div><div class="panel rv"><dl class="kv"><div><dt>${t.dur}</dt><dd>${L(c.dur)}</dd></div><div><dt>${t.fmt}</dt><dd>${L(c.fmt)}</dd></div><div><dt>${t.lng}</dt><dd>${lang==='ar'?'العربية / الإنجليزية':'Arabic / English'}</dd></div><div><dt>${t.aud}</dt><dd>${L(c.aud)}</dd></div></dl><a class="btn" href="#quote" style="margin-top:20px">${t.quote}</a></div></div></section>`;
 c=PROJ.find(x=>x.id===id);
-if(c){const k=PROJ.indexOf(c);return pageHead(L(c)[0],'',['projects',t.nav[4]])+`<section class="band"><div class="wrap two"><div class="rv"><div class="card proj" style="margin-bottom:24px"><div class="cover" style="height:240px">${cover(c,k)}</div></div><h2>${t.scope}</h2><p>${L(c)[2]}</p><h2>${t.result}</h2><p>${L(c)[3]}</p><a class="back" href="#projects">${t.back}</a></div><div class="panel rv"><dl class="kv"><div><dt>${t.client}</dt><dd>${L(c)[1]}</dd></div><div><dt>${t.sector}</dt><dd>${L(SECT[c.s])}</dd></div><div><dt>${t.year}</dt><dd>${c.y}</dd></div></dl><a class="btn" href="#quote" style="margin-top:20px">${t.quote}</a></div></div></section>`}
+if(c){const k=PROJ.indexOf(c);return pageHead(L(c)[0],'',['projects',t.nav[4]],PIMG[k])+`<section class="band"><div class="wrap two"><div class="rv"><div class="photo">${IMG(PIMG[k])}</div><h2>${t.scope}</h2><p>${L(c)[2]}</p><h2>${t.result}</h2><p>${L(c)[3]}</p><a class="back" href="#projects">${t.back}</a></div><div class="panel rv"><dl class="kv"><div><dt>${t.client}</dt><dd>${L(c)[1]}</dd></div><div><dt>${t.sector}</dt><dd>${L(SECT[c.s])}</dd></div><div><dt>${t.year}</dt><dd>${c.y}</dd></div></dl><a class="btn" href="#quote" style="margin-top:20px">${t.quote}</a></div></div></section>`}
 c=NEWS.find(x=>x.id===id);
-if(c)return pageHead(L(c)[0],'',['news',t.nav[6]])+`<section class="band"><div class="wrap"><div class="article rv"><div class="news"><div class="date"><em>${L(c.cat)}</em><span>${fmtDate(c.dt)}</span></div></div><p style="font-weight:600">${L(c)[1]}</p>${L(c)[2].map(p=>`<p>${p}</p>`).join('')}<a class="back" href="#news">${t.back}</a></div></div></section>`;
+if(c)return pageHead(L(c)[0],'',['news',t.nav[6]],NIMG[c.id])+`<section class="band"><div class="wrap"><div class="article rv"><div class="photo">${IMG(NIMG[c.id])}</div><div class="news"><div class="date"><em>${L(c.cat)}</em><span>${fmtDate(c.dt)}</span></div></div><p style="font-weight:600">${L(c)[1]}</p>${L(c)[2].map(p=>`<p>${p}</p>`).join('')}<a class="back" href="#news">${t.back}</a></div></div></section>`;
 return null};
 
 const navHtml=cur=>T().nav.slice(0,7).map((n,i)=>`<a href="#${ROUTES[i]}" class="${cur===ROUTES[i]?'on':''}">${n}</a>`).join('')+`<a href="#quote" class="${cur==='quote'?'on':''}" style="color:var(--gold)">${T().nav[7]}</a>`;

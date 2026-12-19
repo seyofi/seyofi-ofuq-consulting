@@ -15,6 +15,9 @@ A bilingual (Arabic / English) corporate website concept designed and built by [
 - Quote request form with file upload (PDF, Word or image up to 10 MB) and validation
 - Fixed WhatsApp button and a company-profile panel
 - Navy and sandy gold palette, IBM Plex Sans Arabic + Inter, light scroll reveals that respect reduced-motion settings
+- Cinematic photography with a light Kuwaiti touch (waterfront and Kuwait Towers at sunrise, a dhow, Sadu and mashrabiya details) and a Sadu pattern band between sections
+
+Images are AI-generated with Higgsfield for this demo; they show no real people, offices or events.
 
 ## How it is built
 
